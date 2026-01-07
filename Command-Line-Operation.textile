@@ -121,6 +121,81 @@ adım 3: popd komutunu yazarsın
 ~(you home directory)
 
 
+* Absolute pathname method
+<pre><code>$cd /usr/bin</code></pre>
+
+* Relative pathanem method
+<pre><code>$cd ../../usr/bin</code></pre>
+
+
+Exploring the filesystem
+cd /   : Changes your current directory to the root(/) directory(or path you supply)
+ls     : List the contents of the present working directory
+ls -a  : List all files, including hidden and directories(those whose name start with)
+tree   : Displays a tree view of the filesystem
+
+------------------------------------
+
+*Hard Links*
+* Linux terminalinde ln komutu *link* kelimesinden gelir ve dosyalar arasında bağlantı kurmak için kullanılr. *ln file1 file2* komutu, *file1* adındaki mevcut bir dosyayı *file2* adındaki yeni bir isme bağlar. Bu komutu çalıştırdığında, aslında aynı dosyaya ulaşan *iki farklı yol* oluuşturmuş olursun
+senkronize durumu: *file1* içindeki bir yazıyı değiştirirsen, *file2* içine baktığında o değişikliği orada da görürsün
+silme durumu: Eğer *file1* dosyasını silersen, *file2* silinmez ve içindeki verilere *file2* üzerinden ulaşmaya devam edebilirsin. Veri ancak ona işaret eden tüm linkler silindiğinde diskten tamamen kalkar
+*<pre><code>ln filw1 file2</code></pre>*
+
+* *Soft Link*
+*file2* sadece *file1* 'i gösteren bir kısayol olur. Asıl dosyayı (file1) sildiğinde, kısayol(file2) bozulur ve çalışmaz
+*<pre><code>ln -s file1 file2</code></pre>*
+ 
+* Linux terminalinde *dosya hakkında çok detaylı bilgi almak* için kullanılan gelişmiş bir listeleme komutudur.
+ls: listeleme komutu
+-l(long): dosyanın izinlerini, sahibini, boyutunu ve tarihini gösteren "uzun liste" formatını açar
+-i (Inode): Dosyanın disk üzerindeki benzersiz kimlik numarasını gösterir
+file? (wildcard) : ismi "file" ile başlayan ve yanında *sadece bir karakter* olan tüm dosyaları bulur
+*<pre><code>ls -li file?</code></pre>*
+
+
+*Navigation the Directory History*
+* klasör aoluşturma komutudur, */tmp* klasörünün içinde iki tane klasör oluşturur.
+<pre><code>mkdir /tmp/dir1 /tmp/dir2</code></pre>
+
+* Normal *cd* komutundan farkı şudur: Gitmeden önce, o an bulunduğun klasörü bir "yığına(stack) kaydeder.
+<pre><code>pushd /tmp/dir1</code></pre>
+
+* *pushd* ile bir yere gittysen, işin bittiğinde *popd* yazasın ve en son klasöre geri dönersin
+<pre><code>popd</code></pre>
+
+* *dird* komutu, terminalde *pushd* ve *popd* komutlarını kullandığında arka planda oluşan *dizin yığınını(directory stack)* görmeni sağlayan bir komuttur.
+
+
+*Working the files*
+* *wc* komutu Linux'ta *Word Count(Kelime sayımı)* kelimelerinin kısaltmasıdır. *wc ready-for.sh* komutu, belirttiğin *ready-for.sh* isimli dosyanın içeriğini analiz ederek sana üç temek istatistik verir.
+*<pre><code>wc ready-for.sh</code></pre>*
+
+* Dosya içeriğini okuma 
+*<pre><code>cat ready-for.sh</code></pre>*
+
+* Açılan nottaki sayfalarda gezme işlemi
+*<pre><code>less ready-for.sh</code></pre>*
+
+
+* Baş kısmını alma(varsayılan olarak ilk 10 satır)
+*<pre><code>head ready-for.sh</code></pre>*
+
+* belirli sayıda alma
+*<pre><code>head -20 ready-for.sh</code></pre>*
+
+* Sondan 10 satır alma
+*<pre><code>tail ready-for.sh</code></pre>*
+
+* tac komutu, dosyanın içeriğini sondan başa doğru, yani ters sırada ekrana yazdırır.
+*<pre><code>tac ready-for.sh</code></pre>*
+
+* *Touch* 
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/c3628490-b60b-4e8f-a7a4-9423e12e189d" />
+
+
+
+
 
 
 
