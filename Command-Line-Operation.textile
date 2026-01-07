@@ -193,10 +193,46 @@ file? (wildcard) : ismi "file" ile başlayan ve yanında *sadece bir karakter* o
 * *Touch* 
 <img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/c3628490-b60b-4e8f-a7a4-9423e12e189d" />
 
+* *mkdir* ile yeni klasör oluşturursun 
+*<pre><code>mkdir file_big</code></pre>*
 
 
+*Moving Renaming or Removing a File*
+* *rm* sadece dosyayı silme
+*<pre><code>rm file_adi.txt</code></pre>*
+
+* *rmdir* sadece boş klasör silme
+*<pre><code>rmdir file_name</code></pre>*
+
+* *rm -r* klasörü ve içindekileri silme
+rm -r file_name
+
+* *rm -rf* zorla ve her şeyi silme
+*<pre><code>rm -rf file_path</code></pre>*
 
 
+* *mv* : rename a file
+* *rm* : remove a file
+* *rm -f* : forcefully remove a file
+* *rm -i* : Interactively remove a file
 
+
+// merve@merve:$ ...
+birinci merve(kullanıcı adım)
+* bilgisayarda oturum açtığın kullanıcı hesabının adıdır.
+ikinci merve(bilgisayar adı)
+*bu bilgisayarın ağdaki adıdır(hostname). genellikle işletim sistemini kurarken verielir
+
+*Modifying the Command Line Prompt*
+1- PS1(Prompt String 1) değişkeninin nasıl kontrol edildiğini ve nasıl çalıştığını gösteren bir komut akışı
+
+* terminale şu anki görünüm ayarının ne olduğunu sorma işlemi
+*<pre><code>echo $PS1</code></pre>*
+
+2- *PS1="\u@\h \$*    : görünü değiştirmeye çalışıyorum
+
+3- *student@c8 $ echo $PS1*  : başarıyla çalıştı
+
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/0f0542b1-69f2-4439-af33-7bdb3a9cb736" />
 
 
