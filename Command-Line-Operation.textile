@@ -1,0 +1,127 @@
+**_COMMAND LİNE OPERATIONS_**
+<img width="400" height="200" alt="Ekran görüntüsü 2026-01-07 020503" src="https://github.com/user-attachments/assets/0141bc4a-9d7f-4785-9435-70f0e33b8672" />
+
+
+----------------------------------------------------------------------
+* Sisteme yeni bir kullanıcı eklemek için;
+*<pre><code>useradd -m -c "merve" -s /ib/bash merve</code></pre>*
+
+
+*some basics utilities*
+*cat*: used to type out file(or combine files)
+*head*: used to how the first few lines of a file
+*tail*: used to show the last few lines of a file
+*man*: used to view documentation
+*sudo*: süper kullanıcı yetkisine sahiptir, kendi sistemlerinizi kurmanızı sağlar
+
+* Linux sistemlerinde hangi kullanıcıların veya grupların yönetici(sudo) yetkilerine sajhip olacağını belirleyen yapılandırma dosyalarının saklandığı özel bir klasördür
+modülerlik: /etc/sudoers klasörü, ana dosyaya dokunmadan her kullanıcı veya uygulama için ayrı bir yetki dosyası oluşturmanıza olanak sağlar.
+*<pre><code>/etc/sudoers.d/</code></pre>*
+
+
+
+* "Bu kısım, tırnak içindeki metni terminale çıktı olarak verir. Bu metin, standart bir sudoers yetkilendirme satırıdır.
+student: Yetki verilen kullanıcı adı.
+*ALL=(ALL)*: Bu kullanıcının tüm bilgisayarlarda (host) ve tüm kullanıcıların/grupların kimliğine bürünerek işlem yapabileceğini belirtir.
+*ALL*: Her türlü komutu çalıştırabileceği anlamına gelir.
+*/etc/sudoers.d/student*: Yetki dosyasının oluşturulacağı konumdur. Daha önce konuştuğumuz gibi, ana yapılandırma dosyasına dokunmadan modüler yetki eklemek için bu dizin kullanılır.
+*echo "student ALL=(ALL) ALL" > /etc/sudoers.d/student*
+*<pre><code>echo "student ALL=(ALL) ALL</code></pre>*
+
+
+
+* chmod (change mode): Dosya veya dizinlerin erişim izinlerini değiştirmek için kullanılan temel komuttur
+Linux'ta dosya izinleri "Sahip-Grup-Diğerleri" şeklinde üçlü bir yapıyla ifade edilir:
+İlk 4 (Sahip): Dosyanın sahibi (genellikle root) dosyayı sadece okuyabilir.
+İkinci 4 (Grup): Dosyanın ait olduğu grup (genellikle root grubu) dosyayı sadece okuyabilir.
+Son 0 (Diğerleri): Sistemdeki diğer hiçbir kullanıcı bu dosyayı okuyamaz, yazamaz ve çalıştıramaz.
+*<pre><code>chmod 440 /etcsudoers.d/student</code></pre>*
+
+
+* bu komutu çalıştırdığınızda masaüstünüz kapanır ve siyah bir terminal ekranına düşersiniz. servis durduğu için sistem kaynakları (RAM ve CPU) arayüz tarafından tüketilmez
+*<pre><code>sudo systemctl stop gdm</code></pre>*
+
+
+* bu komut sistemi .seviyeden(grafik mod) 3.seviyeye(metin modu) düşürür. tüm grafik sevisleri otomatik olarak kapatılır
+*<pre><code>sudo telinit 3</code></pre>*
+
+
+* eğer grafik arayüzüne(masaüstüne) geri dönmek istersen şu komutları kullanabilirsin
+<pre><code>sudo systemctl start gdm
+sudo telinit 5</code></pre>
+
+
+_*BASICS OPERATIONS*_
+* *mkdir*
+* *cd*
+* *login*
+* *exit*
+* *man*
+* *rmdir*
+* *ls*
+* *echo*
+* *cat*
+
+_*Rebooting and Shutting Down*_
+
+* kapatma veya yeniden başlatma işleminde, root erişimi gerekir. 
+<pre><code>shutdown -h  # sistemi tamamen kapatır
+sudo shutdown -h now    # sistemi hemen, tamamen kapatır</code></pre>
+
+*<pre><code>shutdown -r  # sistemi yeniden başlatır 
+sudo shutdown -r now   # sistemi hemen kapatır ve yeniden başlatır</code></pre>*
+
+
+* Aşağıdaki komut, sistem yöneticilerinin kullanıcıları bilgilendirerek bilgisayarı veya sunucuyu kapatmak için kullandığ tam teşekküllü ve profeyonel bir komuttur
+*<pre><code>sudo shutdown -h 10:00 "Shutting down for scheduled maintenance"</code></pre>*
+
+* which komutu bir komutun veya programın bilgisayarın içerisinde tam olarak nerede (hangi klasörde) kurulu olduğunu bulmanı sağlar
+*<pre><code>which firefox</code></pre>*
+
+* whereis firefox yazdığında, firefox ile ilgili sistemde ne kadar dosya(çalıştırılabilir dosya, yardım dosyası, konfigürasyon) varsa hepsinin göster, der. Daha kapsamlı bir tarama yapar
+
+_*Accessing Directories*_
+*pwd* : displays the present working directory
+*cd ~*   or  *cd* :  change to your home directory(shortcut name is ~ (tilde))
+*cd ..*   : change to parent directory (..)
+*cd -*  : change to previous directory (-  (minus))
+
+--------------------------------------------------------
+
+*cd /tmp* : sistemin geçici klasörüdür.
+*push direcotry(pushd)* : bilgisayar bilimindeki "stack(yığın)" mantığıyla çalışır
+
+*<pre><code>pushd /tmp</code></pre>*
+
+
+_*örnek senaryo:*_
+diyelim ki */home/kullanıcı/resimler* klasöründesin ve geçici olarak */tmp* klasörüne gitmen gerekiyor ama işin bitince tık diye eski yerine dönmek istiyorsan
+adım 1: pushd /tmp yazarson. artık /tmp içindesin
+adım 2: işlerini halledersin
+adım 3: popd komutunu yazarsın
+*popd* yazdığın an, sistem hafızadaki listeye bakar ve seni otomatik olarak başladığın yer olan /hom/kullanici/resimler klasörüne geri fırlatır
+
+
+*cd ..* (bir üst klasöre çıkar) : bu komut seni hiyerarşide bir basamak yukarı taşır. şu an nerede olduğunla ilgilenir, nereden geldiğindle ilgilenmez.
+örnek:  /home/merve/images klasöründesin. cd .. dersen seni home/merve klasörüne götürür.
+
+*cd -* (geldiğin klasöre geri döner) : bu komut seni zamanda geriye götürür. hiyeraerşiye bakmaz, senin geçmişine(bir önceki konumuna) bakar.
+*örnek:* /home/merve/images klasöründeydin ve doğrudan cd /tmp yazdın. Şimdi cd -dersen seni tekrar /home/merve/images klasörüne fırlatır
+
+--------------------------------------------------------------------------
+
+*Understanding Absolute and Relative Paths*
+
+<img width="450" height="300" alt="Ekran görüntüsü 2026-01-07 151706" src="https://github.com/user-attachments/assets/15c5955b-1da3-46b9-9628-c6c5d0fdbb62" />
+
+------------------------------------------------------
+
+.(present directory)
+..(parent directory)
+~(you home directory)
+
+
+
+
+
+
