@@ -236,3 +236,45 @@ ikinci merve(bilgisayar adı)
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/0f0542b1-69f2-4439-af33-7bdb3a9cb736" />
 
 
+* Sistemdeki tüm "zip" dosyalarını bul, ama sadece içinde "bin" geçen yolları gösterme işlemi
+Bu komut satırı, iki farklı aracın (locate ve grep) "pipe"(borulama) adı verilen "|" operatörü ile birleştirilmesiyle oluştur. 
+*<pre><code>locate zip | grep bin</code></pre>*
+
+
+*Örnek Senaryo*
+<pre><code>locate LFS300  #Sistem genelinde ismi "LFS300" olan dosyaları arar</code></pre>
+
+*locate* gibi bir veritabanına bakmaz, gerçek zamanlı olarak diskteki tüm klasörleri tek tek arar.
+*<pre><code>find . -name "LFS300"   # bulunduğunuz dizinden başlayarak LFS300 ile başlayan dosyaları arar. </code></pre>*
+
+* İçeriği boş olan "LFS300" adında bir dosya oluşturur.
+*echo* normalde ekrana yazı yazar ama > işareti ile bu çıktıyı bir dosyaya yönlendirmiş oluruz. eğer dosya zaten varsa içini boşaltır
+*<pre><code>echo > LFS300 </code></pre>*
+
+*<pre><code>sudo updatedb</code></pre>*
+
+
+
+note:
+/(root) : ağacın köküdür
+/etc : kökten direkt uzanan bir daldır
+etc : "şu an üzerinde bulunduğun daldan "etc" isimli bir sürgün ara" demektir.
+
+student@ubuntu:~$: Buradaki tilda (~) işareti, senin Ev Dizini (Home Directory) içinde olduğunu gösterir. Yani /home/studentklasöründesin. Burası senin kendi dosyalarının (Masaüstü, İndirilenler vb.) olduğu güvenli alandır.
+
+student@ubuntu:/$: Buradaki slash (/) işareti, sistemin en üst basamağı olan Kök Dizin (Root) içinde olduğunu gösterir. Burası sistem dosyalarının olduğu (Windows'taki C:\ gibi) ana dizindir.
+
+
+/ (root) dizinindeyken bir dosya oluşturmak istersen sistem buna izin vermez(başına sudo eklemen gerekir)çünkü orası sistemin kalbidir.
+~ (home) dizinindeyken her şeyi yapabilirsin, orası senin odan gibidir.
+
+
+* root(/) konumuna tekrar gitmek için şunu yaz
+<pre><code>cd \</code></pre>
+
+* kendi kullanıcı(~) klasörüne dönmek için
+<pre><code>cd</code></pre>
+
+
+*Wildcards and Matching File Name
+* 
