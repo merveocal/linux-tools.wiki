@@ -277,4 +277,53 @@ student@ubuntu:/$: Buradaki slash (/) işareti, sistemin en üst basamağı olan
 
 
 *Wildcards and Matching File Name
-* 
+*?*  : matches any single character
+***  : Matches any string of characters
+*[set]*  : Matches any character in the set of characters, for example [adf] will match any occurence of *a, d, or f*
+*[!set]  : Matches any character not in the set of characters
+
+for example: 
+*<pre><code>ls ba?.out
+ls *.out</code></pre>*
+
+
+*Using Advances find options*
+Bu komut, sistemde genellikle dosya düzenleme sırasında (özellikle Vim editorü kullanırken) oluşan geçici "swap"(.swp) dosyalarını bulup otomatik olarak silmek için kullanılır
+Neden böyle bir komut kullanılır?
+Vim gibi editörler, bir dosyayı düzenlerken beklenmedik bir elektirik kesintisi veya çökme yaşanırsa verileri kuratarabilmek için arka planda  *.swp* uzantılı gizli dosyalar oluşturur. Bazen bu dosyalar silinmez ve her dosyayı açtığınızda karşınıza bir uyarı çıkar. bu komut, bu kalıntıları topluca temizlemek için harikadır.
+
+<pre><code>find -name "*swp" -exec rm {} ' ;</code></pre>
+
+* Bu komut, sistem genelinde 3 gün önce dosya durumu veya izinleri değiştirilmiş olan dosyaları bulmanı sağlar
+<pre><code>find / -ctime 3</code></pre>
+
+<pre><code>find / -size 0</code></pre>
+
+<pre><code>sudo find .
+sudo find . -type d
+sudo find . -type d -maxdepth 1
+find . -type f -exec grep -H log {} \;
+find . -type f -exec ls -l {} \;
+find . -size 0
+sudo find . -size 0
+sudo . -size 0 -ls
+sudo  find. -newer btmp</code></pre>
+
+*Package Management System on Linux*
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/26e2b479-f4e0-47d1-bd43-ff8ef7a198d0" />
+
+* *dnf* (dandified YUM), Red Hat tabanlı Linux dağıtımlarında (Fedora, CentOS, RHEL, AlmaLinux, Rocky Linux) kullanılan yeni nesil paket yöneticisidir.
+*apt* komutu Ubuntu/Debian dünyası için neyse, *dnf* de Fedora dünyası için odur. Eskiden kullanılan *yum* komutunun yerini almıştır ve ondan çok daha hızlı, daha az bellek tüketen bir yapıya sahiptir.
+
+
+<pre><code>dpkg --list | less
+dpkg --list
+dpkg --list | grep bzip2
+dpkg --listfiles bzip2 | less
+sudo dpkg --remove bzip2
+</code></pre>
+
+
+<pre><code>sudo apt-cache search wget2
+sudo apt-get remove wget2
+</code></pre>
