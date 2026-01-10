@@ -141,7 +141,83 @@ Sıralamayı tersten yazar
 
 
 Farklı dosyaları okuma işlemi
+*head* komutu, bir dosyanın ilk satırlarını ekrana yazdırır. Varsayılan olarak ilk 10 satırını getirir
+head tumliste.txt
 
+Belirli bir satır istiyorsan o zaman şu kullanılır
+head -n15 istiklalmarsi.txt
+
+
+
+*tail* sondan varsayılan olarak 10 satır ekrana yazdırır
+tail tumliste.txt
+
+belirli bir satırı sondan getirmek istiyorsan o zaman şunu yaz
+tail -n3 tumliste.txt
+
+ dosyayı canlı olarak izlemek istersen. 
+tail -f tumliste.txt
+
+*more*, terminal ekranına sığmayan metinleri okumayı kolaylaştırır
+*nl* komutu, boş olan satırlar hariç diğer satırlara satır numarası ekler
+
+<img width="550" height="123" alt="image" src="https://github.com/user-attachments/assets/14315730-9307-4937-b263-65b4cffb486c" />
+
+
+*Dosyalar hakkında bilgi alma*
+file dosya..txt dediğinde o dosya hakkında bilgi alabilirsin
+
+wc tumliste.txt : wc bize satır sayısını, kelime sayısı, byte'ını verir
+wc -w tumliste.txt : sadece kelime listesini veriri
+wc -l tumliste.txt  : sadece satır sayısını veriri
+wc -c tumliste.txt : byte boyutunu verir
+wc - L tumliste.txt  : dosya içindeki en uzun satırın kaç harften oluştuğunu görebilirsin
+
+
+Verileri sıralama
+sort tumliste.txt   : ilk sütuna göre sıralama yaptı
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/a8bc71ea-831a-4d8e-ad35-cde563e142ee" />
+
+sort -k 2 tumliste.txt : 2.sütuna göre sıralama yapar
+
+listenin sıralı bir liste olup olmadığını şöyle belirleyebilirsin
+sort -c tumliste.txt
+
+listeyi tersten sıralamak için
+sort -r tumliste.txt
+
+tersten ama alfabetik olarak sıralamak için
+sort -k 2 -r tumliste.txt; bu sıralamayı kaydetmek için aşağıdakik işlemi yaparız
+sort -k 2 -r tumliste.txt -o sirali.txt 
+Eğer sırayı karıştırmak istersek;
+*"-R"* parametresi, bir listeyi karışık halde sıralamamızı sağlar. Kaydetmez sadece anlık olarak gelir.
+
+aradığımız liste içeriği değil hangi listeler olduğunu aramak için şu kullanılır
+grep -i 'kemal' -l tumliste.txt lla-lite.txt llb-liste.txt sirali.txt
+
+*Dosya içinde arama*
+grep 'Kemal' tumliste.txt
+<img width="300" height="44" alt="image" src="https://github.com/user-attachments/assets/7b9cda40-aeb2-48ab-9dff-654ad06df9ca" />
+
+
+
+büyük küçük fark etmeden istediğimiz kelimenin/harfin gelmesi için aşağıdaki komut kullanılır
+grep -i 'T' tumliste.txt
+<img width="473" height="161" alt="image" src="https://github.com/user-attachments/assets/15f69198-e5ac-4e71-ae7f-b6888c43ceb3" />
+
+tam tersi hariç tutma parametresi için de şu yazılır
+grep -i 'T' -v tumliste.txt
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/5db880c5-2a1d-4dc1-aa17-5ff96121d0ee" />
+
+
+<img width="774" height="68" alt="image" src="https://github.com/user-attachments/assets/5f835f35-6c02-41df-bd2f-8a0d71122e58" />
+
+hariç tutma parametresi, aradığımız ifadenin bulunmadığı satırları bulmak için
+grep -v 'Ka' tumliste.txt
+<img width="400" height="100" alt="image" src="https://github.com/user-attachments/assets/e47a5d03-090b-4037-9b99-18d801cb2909" />
+
+kelimenin kaç kez geçtiğini öğrenmek için aşağıdaki komut kullanılır
+<img width="300" height="43" alt="image" src="https://github.com/user-attachments/assets/2153ffe7-808c-40be-906e-32621b1c993e" />
 
 
 
