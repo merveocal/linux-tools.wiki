@@ -1,0 +1,165 @@
+Kabuk(Shell), kullanarak komut ve programları çalıştırırız. Terminal ekranı, çalışan komutların çıktılarını görmemizi sağlar
+
+whomai               # oturum açan kullanıcı adı
+uname -a             # Sistem özelliklerini gösterir
+ping -c4 ubuntu.com  # ubuntu.com adresine ping atıyor, -c4 burada 4 defa ping at demek
+
+cctrl + alt + t : yeni terminal sayfası açma
+
+~ : kullanıcı ana dizini, oturum açan kişinin home sayfasındayız. Normal kullanıcı haklarını kullanabilir
+
+ls -a : tüm dosyaları göster demektir, gizli dosyaları da gösterir
+ls -l : dosyaların sonr değiştirilme tarihler, verilen izinler, detaylı bilgi alabilirsin
+pwd : içinde bulunulan dizini verir
+man : komutların kılavuzlarını okunmasını sağlar
+man ls  : man yazdıktan sonra hangi komut hakkında bilgi edinmek isteniyorsa o yazılır. Burada *ls* hakkında bilgi almak istenmiştir
+
+
+
+
+Komut Satırı Geçmişi
+history :  bunu yazarak sadece kullanıcıların yazdığı komutları gösterir.
+
+Komut satırı geçmişini silmek için aşağıdaki komut kullanılır
+history -c 
+
+
+*Temel Dosya Komutları*
+
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/b48966fd-f657-4707-99f9-2a70237d14df"/>
+
+<pre><code>drwxr-xr-x  2 merve merve 4096 Jan  5 01:24 Public</code></pre>
+
+
+Dosya Sistemi
+<img width="600" height="300" alt="Ekran görüntüsü 2026-01-10 162437" src="https://github.com/user-attachments/assets/c9229b80-0a94-4b0d-bd46-e9d3e5fc9083" />
+
+
+/bin : temel kullanıcı komutları
+/boot : açılıştaki statik dosyalar
+/dev : cihaz dosyaları
+/etc : sisteme özel ayarlar
+/home : kullanıcı ana dizinleri
+/lib : temel kütüphaneler ve çekirdek modülleri
+/media : çıkarılabilir ortam dosyaları
+/mnt : yerleştirilen dosya ortam dosyaları
+/srv : servis dosyaları
+/tmp : geçici dosyalar
+/var : çeşitli dosyalar
+/root : root kullanıcısı için ana dizin
+
+cd - : bunu kullanarak daha önce geldiğin dizine gidebilirsin 
+<img width="300" height="133" alt="image" src="https://github.com/user-attachments/assets/ba061e2b-3156-44e7-9065-5f175fd8ee71" />
+
+
+rm odevim.txt  : dosyayı sildi. terminalden sildiysen onu geri bulamazsın biz de oradan sildik. aralarında boşluk bırakarak birden fazla dosya silebilirsin
+rm -r hafta1   : klasör silmene yardımcı olur. aralarında boşluk bırakarak birden fazla dosya silebilirsin
+
+dosya ve dizin kopyalama
+cd derspogram.xls(asıl) yenidersprogrami.xls(kopya)
+
+başka bir dizine kopyalama
+cd dersprogrami fizik/
+
+bir üst dizine kopylama
+cp fizik-kitap.pdf ../
+
+
+bir dizini diğer dizine kopyalama, mesela matematik dizinini diğer oluşturdum "dersler" isimli dizine kopyalama işlemini ve matematik dizinin altındaki dosyaları da kopayalamak istediğin dizine gider
+cp -r matematik/ dersler/
+
+
+Taşıma işlemi
+mv 'mat soruları.docx' matematik/    : burada taşım işlemi yapılmıştır
+<img width="720" height="362" alt="image" src="https://github.com/user-attachments/assets/5bd579eb-15c0-4583-8f9f-c96c0be8c718" />
+
+burada istediğim dizini gösterme
+<img width="676" height="213" alt="image" src="https://github.com/user-attachments/assets/7670f09a-5fdb-4e4c-8cab-add3d612f16c" />
+
+
+Dizini başka bir dizinin altında taşıma
+mv matematik(taşınacak olan)/ dersler/
+
+
+Dosya ve dizinleri yeniden adlandırma
+mv ogrenci-belgesi.pdf mezun-belgesi.pdf  # yine aynı *mv* komutu kullanılır
+
+
+
+Dosya ve dizinleri arşivleme ve arşivden çıkarma
+tar : arşivleme komutu
+zcvf : z-sıkıştır, c-yeni bir arşiv oluştur, v-ne yaptığını ekranda göster, f-oluşacak dosyanın adını belirle
+
+
+tar zcvf arsiv1.tar ders_programi.xls
+
+arşiv açma komutu, içindekini çıkarıyor
+tar -zxvf arsiv1.tar
+
+
+Nao ile dosya düzenleme
+
+
+Nano metin düzenleyici içerisindeyken Ctrl + O tuş kombinasyonu, yaptığınız değişiklikleri kaydetmek (Write Out) anlamına gelir.
+Bu komutu kullandığınızda şu süreç gerçekleşir:
+Dosya Yazma: Nano, o ana kadar yaptığınız tüm düzenlemeleri belirttiğiniz dosya ismine yazar.
+İsim Onayı: Alt kısımda "File Name to Write: [dosya_adı]" şeklinde bir uyarı çıkar. Eğer aynı isimle kaydetmek istiyorsanız Enter tuşuna basmanız yeterlidir.
+Farklı Kaydetme: Eğer dosyanın ismini değiştirip Enter'a basarsanız, mevcut dosya yerine yeni bir isimle farklı bir dosya oluşturmuş olursunuz.
+Kısacası, Ctrl + O dosyanın içeriğini kalıcı hale getirir ancak sizi Nano'dan çıkarmaz (çıkmak için Ctrl + X kullanılır).
+
+
+Dosya içinde herhangi bir kelimeyi aramak için: ctrl + w
+eğer aradığın kelimeden birden fazla varsa ve aramayı devam ettirmek istiyorsan: alt + w kullanırsın
+
+
+Dosya düzenleyiciler
+vi dosya.txt,
+ linux ve unix benzeri işletim sistemlerinde "dosya.txt" isimli metin dosyasını *vi* (veya genellikle onun gelişmiş hali olan *vim*) düzenleyicisi ile açmanızı veya eğer böyle bir dosya yoksa yeni bir tane oluşturmanızı sağlayan bir terminal komutudur.
+Dosya mevcutsa: dosyanın içeriği terminal ekranında görüntülenir ve düzenleme yapmaya hazır hale gelir
+Dosya mevcut değilse: boş bir çalışma alanı açılır ve dosyayı kaydettiğinizde o isimle yeni bir dosya oluşturulur
+
+gedit dosya.txt
+ubuntu'daki grafiksel metin düzenleyicisidir.
+
+gedit dosya.txt & 
+Eğer terminale sadece *gedit dosy.txt* yazarsanız, gedit penceresi açık olduğu sürece terminalede başka bir komut yazamazsınız. Terminali kullanmaya devam edebilmek için komutun sonuna *&* işareti ekleyebilirsiniz
+
+
+Dosya Okuma
+
+
+sıra numarasını gösterir
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/51b3b3a3-ae0a-4915-891c-80e3d35af755" />
+
+
+satır sonunu *$* işaretiyle işaretlemeyi sağlar
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/6c2cffcc-5995-4dda-9a75-ffc09c1e2083" />
+
+
+Sıralamayı tersten yazar
+<img width="300" height="120" alt="image" src="https://github.com/user-attachments/assets/c34f6c08-af0b-4421-93f4-dd8931f003fc" />
+
+
+Farklı dosyaları okuma işlemi
+
+
+
+
+
+1- Dosya sisteminde gezinme ve listeleme
+2- Dosya ve dizin oluşturma
+3- Dosya ve dizinleri silme
+4- Dosya ve dizinleri kopyalama
+5- Dosya ve dizinleri taşıma
+6- Dosya ve dizinleri yeniden adlandırma
+7- Dosya ve dizinleri arşivleme-çıkarma
+8- Nano ile Dosya düzenleme
+9- Dosya düzenleyiciler
+10- Dosya okuma
+11- Farklı dosyaları okuma işlemleri
+12- Dosyalar hakkında bilgi alma
+13- Verileri sıralama
+14- Dosyaları içinde arama
+
+
+
