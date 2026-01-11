@@ -1,0 +1,20 @@
+<pre><code>nano lsgroup.sh</code></pre>
+<pre><code>chmod +x lsgroup.sh</code></pre>
+<pre><code>./lsgroup.sh</code></pre>
+
+*Ubuntu da github kullanıcı adı ve maili belirtme eğer yoksa oluşturma*
+<pre><code>git config --global user.name "kullaniciadi"</code></pre>
+<pre><code>git config --global user.email "email.@gmail.com"</code></pre>
+
+*Varsa kontrol etme*
+<pre><code>git config user.name</code></pre>
+<pre><code>git config user.email</code></pre>
+
+<pre><code>git init</code></pre>
+<pre><code>git remote remove origin  #önce var olan hatalı veya eski origin silindi</code></pre>
+<pre><code>git remote add origin https://github.com/kullaniciadi/linux.git # komut tekrar gönderildi</code></pre>
+<pre><code>git pull origin main --rebase # github'daki readme dosyasını benim biglisayarımı getiri ve scrpitimle birleştirir.</code></pre>
+<pre><code>git branch -m master main # kendi bilgisayarımda master kullanılıyor ama main olarak değiştirme işlemi yapıldı</code></pre>
+<pre><code>git push origin main # scrpiti pushladım</code></pre>
+
+
