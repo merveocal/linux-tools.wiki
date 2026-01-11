@@ -1,6 +1,6 @@
 <pre><code>nano lsgroup.sh</code></pre>
 <pre><code>chmod +x lsgroup.sh</code></pre>
-<pre><code>./lsgroup.sh</code></pre>
+<pre><code>sudo ./lsgroup.sh</code></pre>
 
 *Ubuntu da github kullanıcı adı ve maili belirtme eğer yoksa oluşturma*
 <pre><code>git config --global user.name "kullaniciadi"</code></pre>
