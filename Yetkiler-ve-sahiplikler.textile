@@ -79,14 +79,14 @@ bir scripti çalıştırılabilir yap(x ekle): chmod +x dosyaadi
 
 
 2.yol: Sayılar kullanarak izin eklme
-4: okuma(r)
-2: yazma/değiştirme(w)
-1: çalıştırma(x)
-0: hiçbir şey yok
+4 : okuma(r)
+2 : yazma/değiştirme(w)
+1 : çalıştırma(x)
+0 : hiçbir şey yok
 genel mantık: izinleri toplarsın okuma(6) + yazma(2) = 6.  yani 6 demek okuyabiliyor ve değiştirebilir demektir
 
 rwx  -7 : okuma + yazma +çalıştırma(tam yetki)
-rw-  -6  : okuma + yazma(değiştirilebilir)
+rw -  -6  : okuma + yazma(değiştirilebilir)
 r-x  -5 : okuma + çalıştırma
 r--  -4 : sadece okuma
 
@@ -98,7 +98,8 @@ chmod 700 dosyaadi : ben herşeyi yapabilirim ama grup ve kullanıcı hiçbir ş
 <pre><code>chmod -w *.tar </code></pre>
 
 
-
+* iç içe geçmiş dizinler ve onların içindeki dosyalarında izinlerini değiştirebilmek için
+chmod -R 770 fizik/  #buradaki klasöre verilen izinler onun altındaki dizinler veya dosyalar içinde geçerlidir
 
 
 
