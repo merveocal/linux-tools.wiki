@@ -1,0 +1,30 @@
+*Komut operatörleri giriş*
+wildcard : 
+* komutlar yaarken kriter oluşturmamızı sağlayan özel karakterlerdir
+* filtreleme işlevi görür
+* zaman kazandırır
+
+"*" : bir veya birden fazla karakterin yerine geçebilecek bir joker karakteridir.
+"[]" : Yerine geçeceği karakterleri küme şeklinde belirten bir wildcard operatörüdür
+"?"  : Yalnızca bir karakterin yerine geçebilecek bir bir joker karakteridir.
+ ls *.html # html uzantılı dosyalar listelenir
+
+ls *fizik*  # içeriisnde fizik geçen gelimeler geçer
+
+ls 12?-fizik.txt  # tek bir karakter için çalışır
+<img width="618" height="179" alt="image" src="https://github.com/user-attachments/assets/c9ee8094-2d21-431d-833b-d8a61787811d" />
+
+
+ls 1[12]*txt # 1 ile başlayan sonrasında 1 veya 2 karakteriyle devam eden sonrasında txt ile bitenleri getirir
+ls 1[02]*.txt
+<img width="600" height="72" alt="image" src="https://github.com/user-attachments/assets/8a90b98e-2fb5-49e3-89ac-bcbc70d69ad3" />
+
+
+<img width="588" height="75" alt="image" src="https://github.com/user-attachments/assets/7018c113-b70e-4108-89f2-6b8470342a04" />
+
+
+
+*Yönlendirme Operatörüleri*
+
+
+
