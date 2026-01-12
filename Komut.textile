@@ -18,3 +18,26 @@
 <pre><code>git push origin main # scrpiti pushladım</code></pre>
 
 
+oluşturduğum scripti her seferinde dizine gidip çalıştırmak yerine bir *sembolik link" oluşturacağım böylece ubuntu' nun içine yerleşik bir komutmuş gibi sisteme tanıtmanın en profesyonel yoludur.
+
+*önceden oluşturulan hatalı link silme*
+<pre><code>sudo rm /usr/local/bin/lsgroup</code></pre>
+
+*yeni link oluşturma*
+<pre><code>sudo ln -s /home/merve/lsgroup_project/lsgroup_pro.sh /usr/local/bin/lsgroup</code></pre>
+
+*dosyaya çalışma izni verme komutu*
+<pre><code>chmod +x /home/merve/lsgroup_project/lsgroup_pro.sh</code></pre>
+
+*test etme: hangi dizinde olursan ols aşağıdaki komutu yazdığında sana grupları ve kullanıcıları verecektir*
+lsgroup
+
+pushlama işlemleri, pushlayacağım dosyanın dizinine git çünkü orada "git init" yaptı
+<pre><code>cd ~/lsgroup_project</code></pre>
+
+<pre><code>git add lsgroup_pro.sh</code></pre>
+<pre><code>git commit -m "sudo kontrolü kaldırıldı ve sembolik link erişimi tammalandı"</code></pre>
+<pre><code>git push origin main</code></pre>
+
+
+
