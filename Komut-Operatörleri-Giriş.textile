@@ -68,3 +68,17 @@ tüm aliasları silmek için;
 unalias -a
 
 
+
+
+
+*takıldığım noktalar*
+/etc/passwd : kullanıcı hesap bilgilerini tutat(UID,Home dizini, Shell)
+/etc/shadow : kullanıcı şifrelerini güvenli(hash'lenmiş) şekilde tutat.
+/etc/group/ : grup bilgilerini ve üyelerini tutat
+/etc/hostname : bilgisayarın(makinenin) adını tutar.
+
+
+eda kullanıcısını, isimleri grubuna eklemek için
+sudo usermod -aG isimler eda
+usermod -a -G isimler eda
+
