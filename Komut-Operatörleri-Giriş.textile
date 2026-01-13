@@ -17,7 +17,7 @@ ls 12?-fizik.txt  # tek bir karakter için çalışır
 
 ls 1[12]*txt # 1 ile başlayan sonrasında 1 veya 2 karakteriyle devam eden sonrasında txt ile bitenleri getirir
 ls 1[02]*.txt
-<img width="600" height="72" alt="image" src="https://github.com/user-attachments/assets/8a90b98e-2fb5-49e3-89ac-bcbc70d69ad3" />
+<img width="300" height="72" alt="image" src="https://github.com/user-attachments/assets/8a90b98e-2fb5-49e3-89ac-bcbc70d69ad3" />
 
 
 <img width="588" height="75" alt="image" src="https://github.com/user-attachments/assets/7018c113-b70e-4108-89f2-6b8470342a04" />
@@ -25,6 +25,46 @@ ls 1[02]*.txt
 
 
 *Yönlendirme Operatörüleri*
+*>* , komutun çıktısını bir dosyaya yazar. dosya varsa üzerine yazar(var olan silinir)
+<img width="300" height="108" alt="image" src="https://github.com/user-attachments/assets/3f5b57f1-9770-4335-a520-9ca4888ae317" />
 
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/44ed1830-056c-453d-8bca-aac3fe72df86" />
+
+*Yönlendirme Operatörü 2*
+*>>* , çıktıyı istediğimiz dosyanın sonuna ekleyebiliyoruz
+
+<img width="558" height="352" alt="image" src="https://github.com/user-attachments/assets/baeccc07-c947-4637-84e2-f8a357f923c0" />
+
+
+*Pipe kavramı*
+*|* ,komutlarımızın çıktılarını başka bir komuta girdi olarak vermemizi sağlayan operatördür
+ls -l | grep fizik
+
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/3d5895c6-3689-44cf-965b-52076e2a562c" />
+
+ls -l | grep fizik | wc 
+
+*wc* , üç rakamlı çıktı gelir.
+ilk rakam (satır sayısı) : içinde "fizik" geçen toplam *dosya/klasör sayısını* veriri.
+ikinci rakam(kelime sayısı) : ls -l  çıktısınndaki tüm kelimelerin toplam sayısını verir
+üçüncü rakam(karakter sayısı) : filtrelenmiş metnin toplam bayt boyutunu gösterir
+
+
+*alias*
+
+alias takma_ad="orijinalad'
+ornek
+alias g="grep"
+
+alias'ı kalıcı hale getirmek için;
+.bashrc veya .zschr dosyasını aç ve *nano ~/.bashrc  
+dosyanın en altında alias satını ekle
+
+tanımladığın bir alias'ı o anki oturumda kaldırmak için "unlias" komutunu yazabilrisin 
+tek bir alias silmek için
+unalias takma_ad
+
+tüm aliasları silmek için;
+unalias -a
 
 
