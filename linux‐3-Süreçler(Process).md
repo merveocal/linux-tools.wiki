@@ -1,0 +1,1 @@
+Linuxta çalışan her program bir süreçtir
