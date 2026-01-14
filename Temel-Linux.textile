@@ -20,6 +20,8 @@ Commands and programs are run using the shell. The terminal screen allows you to
 
 *@~@* : The user's home directory is the home page of the logged-in user. Normal user rights are available
 
+<br /> 
+
 <pre><code>ls -a    # list all files, including hidden files</code></pre>
 <pre><code>ls -l :  # It allows you to obtain detailed information such as the last modification date of files, permissions granted, etc.</code></pre>
 <pre><code>pwd      # displays the current directory</code></pre>
@@ -78,6 +80,8 @@ bq.
  
 <img width="300" height="133" alt="image" src="https://github.com/user-attachments/assets/ba061e2b-3156-44e7-9065-5f175fd8ee71" />
 
+<br />
+
 *File and Directory deletion command*
 
 * Deletes the file or directory from the terminal and cannot be recovered. Multiple files can be deleted by leaving a space between them.
@@ -101,70 +105,84 @@ bq.
 *Copying to a higher directory*
 <pre><code>cp fizik-kitap.pdf ../</code></pre>
 
+<br /> 
 
 *Copying one directory to another directory*
 For example, I copied the "math" directory to the "courses" directory I created, and the files under the math directory were also moved to the copied "courses" directory. Not only the "math" directory, but also the files under it were moved to the "courses" directory
 <pre><code>cp -r math/ courses/</code></pre>
 
 
-Taşıma işlemi
-mv 'mat soruları.docx' matematik/    : burada taşım işlemi yapılmıştır
-<img width="720" height="362" alt="image" src="https://github.com/user-attachments/assets/5bd579eb-15c0-4583-8f9f-c96c0be8c718" />
+*move file command*
+<pre><code>mv 'mat question.docx' math/ </code></pre>  
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/d53d2a79-f7a2-413c-b6cd-5754c6c35f24" />
 
-burada istediğim dizini gösterme
-<img width="676" height="213" alt="image" src="https://github.com/user-attachments/assets/7670f09a-5fdb-4e4c-8cab-add3d612f16c" />
+<br /> 
+
+* View the contents of the specified array
+<img width="600" height="109" alt="image" src="https://github.com/user-attachments/assets/1d18d276-08fc-4dd0-be2d-9e98f75ad26e" />
+
+<br />
+
+* Moving a directory under another directory
+<pre><code>mv math(taşınacak olan)/ lessons/</code></pre>
+<img width="400" height="132" alt="image" src="https://github.com/user-attachments/assets/b0695b16-0e54-4259-a064-88692b875abe" />
+
+<br /> 
+
+*Renaming files and directories*.pdf
+<pre><code>mv 'student document.pdf' graduated-crtf.pdf  # The move command is used when changing</code></pre>
+<img width="600" height="29" alt="image" src="https://github.com/user-attachments/assets/672da109-221b-4127-864b-af40a2aa5ff2" />
+
+<br />
+
+*Archiving and unarchiving files and directories*
+*@tar@* archiving command
+*@zcvf@* z-compress, c-create a new archive, v-show what you're doing on screen, f-specify the name of the resulting file
+
+<pre><code>tar zcvf arsiv1.tar class_schedule.xls</code></pre>
+
+<br />
+
+*Extracting an archived file*
+<pre><code>tar -zxvf arsiv1.tar</code></pre>
+
+<br />
+
+*File editing with Nano*
+While in the Nano text editor, the *@ctrl + O@* or *@CTRL + X@* key combination means to save(write out) your changes.
+When you use this command, the process occurs as follows
+* *File writing* : Nano writes all the edits you have made so far to the specified file name.
+* *Name confirmation* : A prompt appears at the bottom saying "File Name to Write : [file_name]". If you want to save it with the same name, just press the "Enter" key.
+* *Save as different* : If you change the file name and press "Enter", you will create a new file with a different name instead of the existing file
+In short, *@CTRL + O@* makes the file content permanent but does not exit Nano(use *@CTRL + X@*
+
+*@CTRL + W@* used to search for any word within the file
+If there is more than one instance of the searched word, press *@ALT + W@* to continue the search
+
+<br />
 
 
-Dizini başka bir dizinin altında taşıma
-mv matematik(taşınacak olan)/ dersler/
+*File Editors*
 
+<pre><code>vi file1.txt</code></pre>
 
-Dosya ve dizinleri yeniden adlandırma
-mv ogrenci-belgesi.pdf mezun-belgesi.pdf  # yine aynı *mv* komutu kullanılır
+In Linux and Unix-like operating systems, this is a terminal command that allows you to open a text file named *file.txt* with the *vi* editor(or usually its advanced version *vim*) or create a new one if such a file does not exist.
+*If the file exists* the file's contents are displayed in the terminal window and become ready for editing
+*If the file does not exist* an empty workspace opens, and when you save the file, a new file with that name is created.
 
+<br />
 
+It is a graphical text editor in Ubuntu
+<pre><code>gedit file1.txt</code></pre>
 
-Dosya ve dizinleri arşivleme ve arşivden çıkarma
-tar : arşivleme komutu
-zcvf : z-sıkıştır, c-yeni bir arşiv oluştur, v-ne yaptığını ekranda göster, f-oluşacak dosyanın adını belirle
+<br />
 
+If you only type *@gedit file.txt@* in the terminal, you cannot type any other commands in the terminal while the *gedit* windows is open. To continue using the terminal, you must add the *&* symbol at the end of the command
+<pre><code>gedit dosya.txt & </code></pre>
 
-tar zcvf arsiv1.tar ders_programi.xls
-
-arşiv açma komutu, içindekini çıkarıyor
-tar -zxvf arsiv1.tar
-
-
-Nao ile dosya düzenleme
-
-
-Nano metin düzenleyici içerisindeyken Ctrl + O tuş kombinasyonu, yaptığınız değişiklikleri kaydetmek (Write Out) anlamına gelir.
-Bu komutu kullandığınızda şu süreç gerçekleşir:
-Dosya Yazma: Nano, o ana kadar yaptığınız tüm düzenlemeleri belirttiğiniz dosya ismine yazar.
-İsim Onayı: Alt kısımda "File Name to Write: [dosya_adı]" şeklinde bir uyarı çıkar. Eğer aynı isimle kaydetmek istiyorsanız Enter tuşuna basmanız yeterlidir.
-Farklı Kaydetme: Eğer dosyanın ismini değiştirip Enter'a basarsanız, mevcut dosya yerine yeni bir isimle farklı bir dosya oluşturmuş olursunuz.
-Kısacası, Ctrl + O dosyanın içeriğini kalıcı hale getirir ancak sizi Nano'dan çıkarmaz (çıkmak için Ctrl + X kullanılır).
-
-
-Dosya içinde herhangi bir kelimeyi aramak için: ctrl + w
-eğer aradığın kelimeden birden fazla varsa ve aramayı devam ettirmek istiyorsan: alt + w kullanırsın
-
-
-Dosya düzenleyiciler
-vi dosya.txt,
- linux ve unix benzeri işletim sistemlerinde "dosya.txt" isimli metin dosyasını *vi* (veya genellikle onun gelişmiş hali olan *vim*) düzenleyicisi ile açmanızı veya eğer böyle bir dosya yoksa yeni bir tane oluşturmanızı sağlayan bir terminal komutudur.
-Dosya mevcutsa: dosyanın içeriği terminal ekranında görüntülenir ve düzenleme yapmaya hazır hale gelir
-Dosya mevcut değilse: boş bir çalışma alanı açılır ve dosyayı kaydettiğinizde o isimle yeni bir dosya oluşturulur
-
-gedit dosya.txt
-ubuntu'daki grafiksel metin düzenleyicisidir.
-
-gedit dosya.txt & 
-Eğer terminale sadece *gedit dosy.txt* yazarsanız, gedit penceresi açık olduğu sürece terminalede başka bir komut yazamazsınız. Terminali kullanmaya devam edebilmek için komutun sonuna *&* işareti ekleyebilirsiniz
 
 
 Dosya Okuma
-
 
 sıra numarasını gösterir
 <img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/51b3b3a3-ae0a-4915-891c-80e3d35af755" />
