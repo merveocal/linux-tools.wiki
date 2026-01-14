@@ -1,72 +1,110 @@
-Kabuk(Shell), kullanarak komut ve programları çalıştırırız. Terminal ekranı, çalışan komutların çıktılarını görmemizi sağlar
+                      *BASIC LINUX*
+---
+Commands and programs are run using the shell. The terminal screen allows you to see the output of running commands
+*@whoami@* 
 
-whomai               # oturum açan kullanıcı adı
-uname -a             # Sistem özelliklerini gösterir
-ping -c4 ubuntu.com  # ubuntu.com adresine ping atıyor, -c4 burada 4 defa ping at demek
-
-cctrl + alt + t : yeni terminal sayfası açma
-
-~ : kullanıcı ana dizini, oturum açan kişinin home sayfasındayız. Normal kullanıcı haklarını kullanabilir
-
-ls -a : tüm dosyaları göster demektir, gizli dosyaları da gösterir
-ls -l : dosyaların sonr değiştirilme tarihler, verilen izinler, detaylı bilgi alabilirsin
-pwd : içinde bulunulan dizini verir
-man : komutların kılavuzlarını okunmasını sağlar
-man ls  : man yazdıktan sonra hangi komut hakkında bilgi edinmek isteniyorsa o yazılır. Burada *ls* hakkında bilgi almak istenmiştir
+<pre><code>whomai               # learning the username of the logged-in user</code></pre>
+<pre><code>uname -a             # command showing system properties</code></pre>
+<pre><code>ping -c4 ubuntu.com  # pinging ubuntu.com, -c4 means pinging 4 times here</code></pre>
 
 
+<br />
+<br />
+
+*SHORTCUT*
+
+<pre><code>ctrl + alt + t      # open a new terminal windows</code></pre>
+<pre><code>ctrl + shift + t    # open a new terminal page in the same window</code></pre>
+
+<br />
+
+*@~@* : The user's home directory is the home page of the logged-in user. Normal user rights are available
+
+<pre><code>ls -a    # list all files, including hidden files</code></pre>
+<pre><code>ls -l :  # It allows you to obtain detailed information such as the last modification date of files, permissions granted, etc.</code></pre>
+<pre><code>pwd      # displays the current directory</code></pre>
+<pre><code>man      # ensures that the command quide is read</code></pre>
+<pre><code>man ls   # after typing *man* type the command you want information about. Here, information about *ls* is requested.</code></pre>
 
 
-Komut Satırı Geçmişi
-history :  bunu yazarak sadece kullanıcıların yazdığı komutları gösterir.
-
-Komut satırı geçmişini silmek için aşağıdaki komut kullanılır
-history -c 
+<br />
+<br />
 
 
-*Temel Dosya Komutları*
+*Command Line History*
+By typing the *@history@* command, only the commands previously entered users are displayed
 
-<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/b48966fd-f657-4707-99f9-2a70237d14df"/>
+<pre><code>history       # viewing the command line history</code></pre>
+<pre><code>history -c    #To clear the command line history, use the following command</code></pre>
+
+<br />
+<br />
+
+*Basic file commands*
+
+<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/9e0f6820-7358-4b67-98d1-2ce3060a5328" />
 
 <pre><code>drwxr-xr-x  2 merve merve 4096 Jan  5 01:24 Public</code></pre>
 
+<br />
+<br />
 
-Dosya Sistemi
-<img width="600" height="300" alt="Ekran görüntüsü 2026-01-10 162437" src="https://github.com/user-attachments/assets/c9229b80-0a94-4b0d-bd46-e9d3e5fc9083" />
+*File System*
+
+<img width="1817" height="1001" alt="image" src="https://github.com/user-attachments/assets/0d9b5980-3a11-48b1-8418-332dc47d1b84" />
 
 
-/bin : temel kullanıcı komutları
-/boot : açılıştaki statik dosyalar
-/dev : cihaz dosyaları
-/etc : sisteme özel ayarlar
-/home : kullanıcı ana dizinleri
-/lib : temel kütüphaneler ve çekirdek modülleri
-/media : çıkarılabilir ortam dosyaları
-/mnt : yerleştirilen dosya ortam dosyaları
-/srv : servis dosyaları
-/tmp : geçici dosyalar
-/var : çeşitli dosyalar
-/root : root kullanıcısı için ana dizin
+<br />
+<br />
 
-cd - : bunu kullanarak daha önce geldiğin dizine gidebilirsin 
+*@/bin@*  basic user commands
+*@/boot@* static files at startup
+*@/dev@* device files
+*@/etc@* system-specisif settings
+*@/home@* user home directories
+*@/lib@* core libraries and core modules
+*@/media@* removable media files
+*@/mnt@* installed file environments
+*@/srv@* service files
+*@/tmp@* temporary files
+*@/var@* various files
+*@/root@* home directory for the root user
+
+<br />
+
+*@cd -@* , you can go to the directory you were in before with this command
+
+bq. 
+ 
 <img width="300" height="133" alt="image" src="https://github.com/user-attachments/assets/ba061e2b-3156-44e7-9065-5f175fd8ee71" />
 
+*File and Directory deletion command*
 
-rm odevim.txt  : dosyayı sildi. terminalden sildiysen onu geri bulamazsın biz de oradan sildik. aralarında boşluk bırakarak birden fazla dosya silebilirsin
-rm -r hafta1   : klasör silmene yardımcı olur. aralarında boşluk bırakarak birden fazla dosya silebilirsin
+* Deletes the file or directory from the terminal and cannot be recovered. Multiple files can be deleted by leaving a space between them.
 
-dosya ve dizin kopyalama
-cd derspogram.xls(asıl) yenidersprogrami.xls(kopya)
+<pre><code>rm odevim.txt</code></pre> 
+<pre><code>rm -r hafta1</code></pre>
 
-başka bir dizine kopyalama
-cd dersprogrami fizik/
-
-bir üst dizine kopylama
-cp fizik-kitap.pdf ../
+<br />
 
 
-bir dizini diğer dizine kopyalama, mesela matematik dizinini diğer oluşturdum "dersler" isimli dizine kopyalama işlemini ve matematik dizinin altındaki dosyaları da kopayalamak istediğin dizine gider
-cp -r matematik/ dersler/
+*Copying files and directories*
+<pre><code>cd derspogram.xls(original) yenidersprogrami.xls(copy)</code></pre>
+
+<br /> 
+
+*Copying to another directory*
+<pre><code>cd dersprogrami fizik/</code></pre>
+
+<br /> 
+
+*Copying to a higher directory*
+<pre><code>cp fizik-kitap.pdf ../</code></pre>
+
+
+*Copying one directory to another directory*
+For example, I copied the "math" directory to the "courses" directory I created, and the files under the math directory were also moved to the copied "courses" directory. Not only the "math" directory, but also the files under it were moved to the "courses" directory
+<pre><code>cp -r math/ courses/</code></pre>
 
 
 Taşıma işlemi
@@ -236,6 +274,4 @@ kelimenin kaç kez geçtiğini öğrenmek için aşağıdaki komut kullanılır
 12- Dosyalar hakkında bilgi alma
 13- Verileri sıralama
 14- Dosyaları içinde arama
-
-
 
