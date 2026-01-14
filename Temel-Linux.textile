@@ -1,5 +1,5 @@
-                      *BASIC LINUX*
----
+h1=. BASIC LINUX
+
 Commands and programs are run using the shell. The terminal screen allows you to see the output of running commands
 *@whoami@* 
 
@@ -53,7 +53,7 @@ By typing the *@history@* command, only the commands previously entered users ar
 
 *File System*
 
-<img width="1817" height="1001" alt="image" src="https://github.com/user-attachments/assets/0d9b5980-3a11-48b1-8418-332dc47d1b84" />
+<img width="1900" height="1001" alt="image" src="https://github.com/user-attachments/assets/0d9b5980-3a11-48b1-8418-332dc47d1b84" />
 
 
 <br />
@@ -182,114 +182,180 @@ If you only type *@gedit file.txt@* in the terminal, you cannot type any other c
 
 
 
-Dosya Okuma
+h2. File Reading
 
-sıra numarasını gösterir
-<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/51b3b3a3-ae0a-4915-891c-80e3d35af755" />
+Display the queue number
+<img width="434" height="181" alt="Ekran görüntüsü 2026-01-14 212119" src="https://github.com/user-attachments/assets/3f475aab-c4d6-4345-964b-4e9b1bedf311" />
+
+<br />
+
+The *-E* parameter used with the cat command in Linux is used to make line endings visible.
+<img width="300" height="173" alt="Ekran görüntüsü 2026-01-14 212342" src="https://github.com/user-attachments/assets/0e98f7d3-dcbb-4205-88e0-d0f281241ede" />
+
+<br />
+
+The *tac* command prints the contents of a file line byline from the end to the beginning (in reverse order) to the screen. That is, the last line of the file appears first in the terminal.
+
+<img width="419" height="173" alt="Ekran görüntüsü 2026-01-14 212351" src="https://github.com/user-attachments/assets/7b21fdf6-8040-4ae8-83c9-53237e156fc1" />
+
+The *@head@* command displays the first lines of a file on the screen. By default, it displays the first 10 lines.
+<pre><code>head all-list.txt</code></pre>
+
+<br />
+
+If you want to see a specific number of lines, use the following command
+<pre><code>head -n15 istiklalmarsi.txt</code></pre>
+
+<br/>
+
+*@tail@* displays the last 10 lines by default
+<pre><code>tail tumliste.txt</code></pre>
+
+<br />
+
+Returns a specified number of lines from the end
+<pre><code>tail -n3 all-list.txt</code></pre>
+
+<br />
+
+The file is monitored live with the @tail -f@* command.
+For example, there are two terminals. Add a name to the list in the first terminal, and have *@tail -f list.txt@* open in the other terminal. You can add items to the list from the first terminal and follow what you added live from the second terminal.
+<pre><code>tail -f tumliste.txt</code></pre>
+
+<br />
+
+The *more* command comes in handy when the terminal window is small or the file has thousands of lines. When you use cat, the text scrolls by so fast you can't see the beginning. The more command steps in here, freezing the text and displaying it page by page
+<pre><code>more all-list.txt</code></pre>
+
+<br /> 
+
+The *nl*(number lines) command prints the contents of a file to the screen, adding a number to the beginning of each line. It only numbers lines that contain text; it skips empty lines.
+
+<pre><code>nl all-list.txt</code></pre>
+
+<pre><code>1 sea
+2 winter
+3 desert
+(blank line- no number assigned)>
+4 paper</code></pre>
 
 
-satır sonunu *$* işaretiyle işaretlemeyi sağlar
-<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/6c2cffcc-5995-4dda-9a75-ffc09c1e2083" />
+Obtaining information about files
 
+bq. 
 
-Sıralamayı tersten yazar
-<img width="300" height="120" alt="image" src="https://github.com/user-attachments/assets/c34f6c08-af0b-4421-93f4-dd8931f003fc" />
+<img width="300" height="45" alt="image" src="https://github.com/user-attachments/assets/cf92de53-d1d6-4fda-a94c-53b09f1ed721" />
 
+<br />
 
-Farklı dosyaları okuma işlemi
-*head* komutu, bir dosyanın ilk satırlarını ekrana yazdırır. Varsayılan olarak ilk 10 satırını getirir
-head tumliste.txt
+*@wc tumliste.txt@* ,*wc* returns the number of lines, number of words, and number of bytes
 
-Belirli bir satır istiyorsan o zaman şu kullanılır
-head -n15 istiklalmarsi.txt
+bq. 
 
+<img width="389" height="44" alt="image" src="https://github.com/user-attachments/assets/72dc6c67-21d8-4368-868b-82eaf46a091c" />
 
+<br />
 
-*tail* sondan varsayılan olarak 10 satır ekrana yazdırır
-tail tumliste.txt
+*@wc -w tumliste.txt@* ,only provides the word list
 
-belirli bir satırı sondan getirmek istiyorsan o zaman şunu yaz
-tail -n3 tumliste.txt
+bq. 
 
- dosyayı canlı olarak izlemek istersen. 
-tail -f tumliste.txt
+<img width="405" height="45" alt="image" src="https://github.com/user-attachments/assets/976e53ce-0a6d-453a-86e3-2815bca7ac2c" />
 
-*more*, terminal ekranına sığmayan metinleri okumayı kolaylaştırır
-*nl* komutu, boş olan satırlar hariç diğer satırlara satır numarası ekler
+<br />
 
-<img width="550" height="123" alt="image" src="https://github.com/user-attachments/assets/14315730-9307-4937-b263-65b4cffb486c" />
+*@wc -l tumliste.txt@* ,only gives the number of lines
 
+bq. 
 
-*Dosyalar hakkında bilgi alma*
-file dosya..txt dediğinde o dosya hakkında bilgi alabilirsin
+<img width="410" height="44" alt="image" src="https://github.com/user-attachments/assets/b31d5e20-e6b6-4b33-b7af-b53632d366b6" />
 
-wc tumliste.txt : wc bize satır sayısını, kelime sayısı, byte'ını verir
-wc -w tumliste.txt : sadece kelime listesini veriri
-wc -l tumliste.txt  : sadece satır sayısını veriri
-wc -c tumliste.txt : byte boyutunu verir
-wc - L tumliste.txt  : dosya içindeki en uzun satırın kaç harften oluştuğunu görebilirsin
+<br />
 
+*@wc -c tumliste.txt@*, only gives the byte size
 
-Verileri sıralama
-sort tumliste.txt   : ilk sütuna göre sıralama yaptı
+bq. 
+
+<img width="411" height="45" alt="image" src="https://github.com/user-attachments/assets/68ae7fba-ec6b-4dc9-98e7-91f2b67f27c6" />
+
+<br />
+
+*@wc - L tumliste.txt@*, It shows how many characters the longest line in the file contains.
+
+bq. 
+
+<img width="409" height="48" alt="image" src="https://github.com/user-attachments/assets/ced79ea7-f37c-44af-86c8-bd6c78fba3b3" />
+
+<br />
+
+h2. Sorting Data
+
+<pre><code>sort tumliste.txt   # sorts by the first column</code></pre>
 <img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/a8bc71ea-831a-4d8e-ad35-cde563e142ee" />
 
-sort -k 2 tumliste.txt : 2.sütuna göre sıralama yapar
+<pre><code>sort -k 2 tumliste.txt    # Sorts by the second column</code></pre>
 
-listenin sıralı bir liste olup olmadığını şöyle belirleyebilirsin
-sort -c tumliste.txt
+<br />
 
-listeyi tersten sıralamak için
-sort -r tumliste.txt
-
-tersten ama alfabetik olarak sıralamak için
-sort -k 2 -r tumliste.txt; bu sıralamayı kaydetmek için aşağıdakik işlemi yaparız
-sort -k 2 -r tumliste.txt -o sirali.txt 
-Eğer sırayı karıştırmak istersek;
-*"-R"* parametresi, bir listeyi karışık halde sıralamamızı sağlar. Kaydetmez sadece anlık olarak gelir.
-
-aradığımız liste içeriği değil hangi listeler olduğunu aramak için şu kullanılır
-grep -i 'kemal' -l tumliste.txt lla-lite.txt llb-liste.txt sirali.txt
-
-*Dosya içinde arama*
-grep 'Kemal' tumliste.txt
-<img width="300" height="44" alt="image" src="https://github.com/user-attachments/assets/7b9cda40-aeb2-48ab-9dff-654ad06df9ca" />
+The *@sort -c@* command is used to check whether the contents of a file are sorted.
+If the file is sorted: The terminal does not output anything(it silently moves to the next line). This means "everything is fine, the list is already in alphabetical/numerical order"
+If the file is not sorted: The terminal will give you an error message and tell you where the sorting breaks down first(which line has the error.)
+<pre><code>sort -c all-list.txt</code></pre>
 
 
+<pre><code>sort -r tumliste.txt # reverse the list</code></pre>
 
-büyük küçük fark etmeden istediğimiz kelimenin/harfin gelmesi için aşağıdaki komut kullanılır
-grep -i 'T' tumliste.txt
-<img width="473" height="161" alt="image" src="https://github.com/user-attachments/assets/15f69198-e5ac-4e71-ae7f-b6888c43ceb3" />
+<pre><code>sort -k 2 -r tumliste.txt  # To sort in reverse but alphabetically</code></pre>
 
-tam tersi hariç tutma parametresi için de şu yazılır
-grep -i 'T' -v tumliste.txt
-<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/5db880c5-2a1d-4dc1-aa17-5ff96121d0ee" />
+Sorting the file and reversing it according to a specific column, then saving the result to a new file
+<pre><code>sort -k 2 -r tumliste.txt -o sirali.txt </code></pre>
+
+<br />
+If we want to shuffle the order;
+The *-R* parameter allows us to sort a list in a random order. It does not save, it only appears temporarily
+
+<br />
+
+It searches for the name "kemal" in all the files we specified, but only lists the files in which it is found
+For example, you have dozens of files and you forgot which file contains the name "kemal". If you only use *grep*, the screen will fill with thousands of lines. However, if you add the -l parameter, it will only tell you the target files.
+<pre><code>grep -i 'kemal' -l all-list.txt 11a-list.txt 11b-list.txt sequent.txt</code></pre>
+
+<br />
+
+*Search within file*
+<pre><code>grep 'Kemal' all-list.txt</code></pre>
+<img width="494" height="44" alt="image" src="https://github.com/user-attachments/assets/2e4370e5-3f40-4bc3-91e3-774ac8ccc4b7" />
+
+<br />
+
+Regardless of whether it's uppercase of lowercase, the following command is used to make the specified word or letter appear.
+grep -i 'T' all_list.txt
+<img width="487" height="155" alt="image" src="https://github.com/user-attachments/assets/59cf725a-f484-4532-b779-b3b7e149552c" />
 
 
 <img width="774" height="68" alt="image" src="https://github.com/user-attachments/assets/5f835f35-6c02-41df-bd2f-8a0d71122e58" />
 
-hariç tutma parametresi, aradığımız ifadenin bulunmadığı satırları bulmak için
-grep -v 'Ka' tumliste.txt
-<img width="400" height="100" alt="image" src="https://github.com/user-attachments/assets/e47a5d03-090b-4037-9b99-18d801cb2909" />
+<br /> 
 
-kelimenin kaç kez geçtiğini öğrenmek için aşağıdaki komut kullanılır
-<img width="300" height="43" alt="image" src="https://github.com/user-attachments/assets/2153ffe7-808c-40be-906e-32621b1c993e" />
+This command enables filtering by performing an "inverse search" in Linux. It displays all lines in the specified file that do not contain the letter "T" (case insensitive)
+<pre><code>grep -i 'T' -v tumliste.txt</code></pre>
+
+<img width="517" height="197" alt="image" src="https://github.com/user-attachments/assets/d47a1bbe-ec69-4bf3-9070-8d4bc38b04c4" />
+
+<br /> 
+
+
+Displays all lines in the file that do not contain the exact phrase 'Ka' (capital K, lowercase a)
+*@grep -v 'Ka' tumliste.txt@* 
+
+bq. 
+<img width="497" height="270" alt="image" src="https://github.com/user-attachments/assets/b87079b0-2920-4070-af3e-1d23291d8dee" />
+
+To find out how many times a word appears, use the following command
+
+bq. 
+<img width="604" height="41" alt="image" src="https://github.com/user-attachments/assets/56c451a8-c52e-43da-beb4-ba0bdfa4e2c0" />
 
 
 
-
-1- Dosya sisteminde gezinme ve listeleme
-2- Dosya ve dizin oluşturma
-3- Dosya ve dizinleri silme
-4- Dosya ve dizinleri kopyalama
-5- Dosya ve dizinleri taşıma
-6- Dosya ve dizinleri yeniden adlandırma
-7- Dosya ve dizinleri arşivleme-çıkarma
-8- Nano ile Dosya düzenleme
-9- Dosya düzenleyiciler
-10- Dosya okuma
-11- Farklı dosyaları okuma işlemleri
-12- Dosyalar hakkında bilgi alma
-13- Verileri sıralama
-14- Dosyaları içinde arama
 
