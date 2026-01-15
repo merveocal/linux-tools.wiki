@@ -1,15 +1,15 @@
 *Komut operatörleri giriş*
-wildcard : 
-* komutlar yaarken kriter oluşturmamızı sağlayan özel karakterlerdir
-* filtreleme işlevi görür
-* zaman kazandırır
 
-"*" : bir veya birden fazla karakterin yerine geçebilecek bir joker karakteridir.
-"[]" : Yerine geçeceği karakterleri küme şeklinde belirten bir wildcard operatörüdür
-"?"  : Yalnızca bir karakterin yerine geçebilecek bir bir joker karakteridir.
- ls *.html # html uzantılı dosyalar listelenir
+*wildcard*
+* Special characters that enable us to create criteria when writing commands 
+* They perform a filtering function and save time
 
-ls *fizik*  # içeriisnde fizik geçen gelimeler geçer
+*"*" *: It is a wildcard character that can replace one or more characters.
+*"[]"* : It is a wildcard operator that specifies the characters it will replace in a set.
+*"?"*  : It is a wildcard character that can replace only one character.
+<pre><code> ls *.html   # HTML files are listed</code></pre>
+
+ls *physics*  # contains words related to physics
 
 ls 12?-fizik.txt  # tek bir karakter için çalışır
 <img width="618" height="179" alt="image" src="https://github.com/user-attachments/assets/c9ee8094-2d21-431d-833b-d8a61787811d" />
