@@ -1,0 +1,77 @@
+h2. Users and Groups Login
+
+*What is group*
+Access groups are groups that multiple users belong to.
+GID = Group ID
+Group memberships are defined under *@/etc/group/@*.
+<br />
+
+*Kullanıcıları görüntüleme*
+
+<pre><code>`cat /etc/shadow  #If access is denied, try again using the sudo command.`</code></pre>
+
+*1. What Does the Exclamation Mark (!) Mean?*
+The exclamation mark on line *@gdm:!:21785@* indicates that this account is locked and does not have a password.
+* No Password Access: This user (gdm) cannot log in by entering a password from the terminal or interface.
+* System Accounts: These are typically used for system services (such as gdm, bin, daemon). These accounts do not need to log in with a password; they are run by the system in the background.
+* Security: Having only ! in the password field makes it impossible to hack into that account from outside.
+
+2. What Does the Dollar Sign ($) Mean?
+The dollar signs in the *@merveocl144:$y$...@* line represent that the password has been successfully hashed and separate the sections that distinguish the hashing algorithms used.
+In modern Linux systems, a password field usually consists of three or four sections, each separated by $:
+* **First Section ($y$)**: Indicates the algorithm used. For example, *@$6$ SHA-512@* represents the SHA-512 algorithm, while $y$ represents the more modern and secure yencrypt algorithm.
+* **Second Section**: This is the salt value. It holds the random characters added to the password.
+* **Third Section**: This is the hashed result of the password and salt together.
+
+***
+*Add user*
+<pre><code>sudo useradd merveocal(username)</code></pre>
+
+<pre><code>sudo passwd merveocal(username) # The user password is changed</code></pre>
+
+<pre><code>sudo adduser merveocal# When the command is executed, the system automatically prompts you to enter additional information such as your password, full name, and room number, but the *sudo useradd* settings are set by default.</code></pre>
+
+<br /> 
+*User deletion*
+<pre><code>sudo deluser merveocal(username)</code></pre>
+<pre><code>sudo userdel merveocal(username)</code></pre>
+
+<br /> 
+* Deletes only the user: by default, it deletes only the user information in the *@/etc/passwd@* and *@/etc/shadow@* files.
+* Does not touch files: If you don^t dd the -r parameter, the user's home directory*(/home/user)* and files remain on the system.
+* Not automatic : It does not back up or automatically clean up other files  owned by the user
+<pre><code>userdel</code></pre>
+
+<br />
+
+
+This command is a more advanced script built on top of the userdel command (found especially on Ubuntu and Debian-based systems).
+* *Reads the Configuration File*: Checks the settings in the *@/etc/deluser.conf@* file.
+* *More Secure: Has protections* that prevent you from accidentally deleting critical system files.
+* *Offers Additional Features*: Can back up or completely delete a user's files with a single command.
+<pre><code>deluser</code></pre>
+<br /> 
+
+*@/etc/passwd@* , This file stores the basic information of all users in the system. It is a file that can be read by everyone.
+*@/etc/shadow@* , This is where users' hashed and salted passwords are stored. For security reasons, they can only be read with root (administrator) privileges.
+<br />
+<br />
+
+*Listing and adding groups*
+
+This command lists only secondary group users;normally, the user's primary group is listed in the *@sudo cat /etc/passwd@* file.
+<pre><code>sudo cat /etc/group</code></pre>
+
+<br />
+
+*Delete Group*
+<pre><code>sudo delgroup teachers(deletegroup)</code></pre>
+
+
+Including users in a specific group
+sudo usermod -a -G students(group) merveocal(user) # Here, *merveocal* joined *student* group.
+
+
+
+
+
