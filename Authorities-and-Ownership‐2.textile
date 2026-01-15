@@ -1,0 +1,129 @@
+h1=. AUTHORITIES AND OWNERSHIP
+
+Linux is a multi-user system.
+
+<img width="683" height="551" alt="image" src="https://github.com/user-attachments/assets/86298b3d-a64a-4869-ac87-17f183d71d01" />
+
+----
+
+<br />
+
+
+<img width="717" height="656" alt="image" src="https://github.com/user-attachments/assets/0b12111f-0567-41c9-80bb-e9432676fc6a" />
+
+*Working with root privileges*
+* Has all access permissions
+* Can read, modify and execute files
+* Can change all permissions
+* Can change all ownerships
+
+<br />
+
+*Changing the owner of files and directories*
+
+*@chown(changing the owner)@*
+<pre><code>sudo chown merve(current username) dersprogrami.txt</code></pre>
+ 
+*Viewing the users we currently have*
+<pre><code>ls /home</code></pre>
+
+*Add user command*
+<pre><code>sudo adduser edaokur</code></pre>
+
+*Delete the current user*
+<pre><code>sudo deluser --remove-home edaokur</code></pre>
+
+*Switch to the newly added user*
+<pre><code>sudo -u merveocl -i   # Passage without a password</code></pre>
+<pre><code>su - merveocl         # Password access</code></pre>
+
+*Lists the groups that the user named "merve" is a member of.*
+<pre><code>groups merveocl</code></pre>
+
+*Switch to the primary user account*
+*@exit@*
+
+bq. 
+
+*@chgrp@*(group change)
+<pre><code>sudo chgrp teachers dersprogrami.txt</code></pre>
+
+
+*Add group command*
+<pre><code>sudo addgroup teacher</code></pre>
+
+
+
+h2. Changes to collective ownership
+
+In the following command, only the owner of the specified file or directory will change; any files under it will remain unchanged.
+<pre><code>sudo chown merveocl(user add) course-schedule(file name)</code></pre>
+
+<br /> 
+
+Only the specified files or groups of directories will be changed in the following command; any files or directories below them will remain unchanged.
+<pre><code>sudo chgrp teacher(group name) course-schedule.txt lessons/</code></pre>
+
+<br />
+
+To change the groups of files under directories whose groups have been changed, use the following command. For example, it allows changing the groups of math and physics files under the "courses" directory
+<pre><code>sudo chown -R merveocl(username) fizik</code></pre>/
+*"R"(recursive): bir dizinin sahipliğini değiştirirken içinde bulunan dosyaların ve dizinlerin de sahipliklerini değiştirmemize yarar
+
+<br />
+
+You can change their ownership and groups. The following command will make all users in the current directory belong to the user you specify, and they will be in the group you specify below. This will affect not only that directory but also the files within it.
+<pre><code>sudo chown -R merveocl(new owner):students(new group) *</code></pre>
+
+*Listing File Permissions* | *Numeric Representation of File Permissions* | *Changing File Permissions*
+In Linux, you manage a file's attributes (permissions) using the *@chmod@* (change mode) command.
+
+<br />
+<br /> 
+
+h2. Managing Access Permissions in Linux: Symbolic and Numeric Permission Logic
+
+*r(read)*: read
+*w(write):* write and modify
+*x(execute)*: execute (for scripts)
+
+
+*Method 1: Adding permissions using letters*
+*+* : adds permission
+*-* : removes permission
+*u* : user (owner), g: group, o: others, a: everyone
+
+
+_*Example scenario:*_
+Add only write permission: *@chmod u+w filename@*
+Add both read and write permission for everyone: *@chmod a+rw filename@*
+Make a script executable (add x): *@chmod +x filename@*
+
+
+_*Method 2: Adding permissions using numbers*_
+*4: read(r)*
+*2: write/modify (w)*
+*1: execute (x)*
+*0: nothing*
+General logic: You add the permissions read (6) + write (2) = 6. So 6 means you can read and modify.
+
+*@rwx -7@*: read + write + execute (full permission)
+*@rw - -6:@* read + write (modifiable)
+*@r-x -5@*: read + execute
+*@r-- -4@*: read only
+
+*@chmod 755 filename@* : I can do everything, but the group and user can only read and execute.
+
+*@chmod 700 filename@* : I can do everything, but the group and user can do nothing.
+
+*Example*: You have multiple tar files and want to remove write permissions on them all at once.
+<pre><code>chmod -w *.tar </code></pre>
+
+
+* To change permissions on nested directories and their files*
+<pre><code>chmod -R 770 physics/  #The permissions given to this directory apply to its subdirectories and files</code></pre>
+
+
+
+
+
