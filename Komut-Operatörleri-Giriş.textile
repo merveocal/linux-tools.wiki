@@ -4,12 +4,12 @@
 * Special characters that enable us to create criteria when writing commands 
 * They perform a filtering function and save time
 
-*"*" *: It is a wildcard character that can replace one or more characters.
+"*" : It is a wildcard character that can replace one or more characters.
 *"[]"* : It is a wildcard operator that specifies the characters it will replace in a set.
 *"?"*  : It is a wildcard character that can replace only one character.
 <pre><code> ls *.html   # HTML files are listed</code></pre>
 
-ls *physics*  # contains words related to physics
+<pre><code>ls physics  # contains words related to physics</code></pre>
 
 ls 12?-fizik.txt  # tek bir karakter için çalışır
 <img width="618" height="179" alt="image" src="https://github.com/user-attachments/assets/c9ee8094-2d21-431d-833b-d8a61787811d" />
