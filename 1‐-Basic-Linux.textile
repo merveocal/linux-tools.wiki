@@ -3,7 +3,7 @@ h1=. BASIC LINUX
 Commands and programs are run using the shell. The terminal screen allows you to see the output of running commands
 *@whoami@* 
 
-<pre><code>whomai               # learning the username of the logged-in user</code></pre>
+<pre><code>whoami               # learning the username of the logged-in user</code></pre>
 <pre><code>uname -a             # command showing system properties</code></pre>
 <pre><code>ping -c4 ubuntu.com  # pinging ubuntu.com, -c4 means pinging 4 times here</code></pre>
 
@@ -13,7 +13,7 @@ Commands and programs are run using the shell. The terminal screen allows you to
 
 *SHORTCUT*
 
-<pre><code>ctrl + alt + t      # open a new terminal windows</code></pre>
+<pre><code>ctrl + alt + t      # open a new terminal window</code></pre>
 <pre><code>ctrl + shift + t    # open a new terminal page in the same window</code></pre>
 
 <br />
@@ -23,9 +23,9 @@ Commands and programs are run using the shell. The terminal screen allows you to
 <br /> 
 
 <pre><code>ls -a    # list all files, including hidden files</code></pre>
-<pre><code>ls -l :  # It allows you to obtain detailed information such as the last modification date of files, permissions granted, etc.</code></pre>
+<pre><code>ls -l   # It allows you to obtain detailed information such as the last modification date of files, permissions granted</code></pre>
 <pre><code>pwd      # displays the current directory</code></pre>
-<pre><code>man      # ensures that the command quide is read</code></pre>
+<pre><code>man      # displays the command guide (manual pages)</code></pre>
 <pre><code>man ls   # after typing *man* type the command you want information about. Here, information about *ls* is requested.</code></pre>
 
 
@@ -34,7 +34,7 @@ Commands and programs are run using the shell. The terminal screen allows you to
 
 
 *Command Line History*
-By typing the *@history@* command, only the commands previously entered users are displayed
+By typing the *@history@* command, only the commands previously entered by the user are displayed
 
 <pre><code>history       # viewing the command line history</code></pre>
 <pre><code>history -c    #To clear the command line history, use the following command</code></pre>
@@ -62,7 +62,7 @@ By typing the *@history@* command, only the commands previously entered users ar
 *@/bin@*  basic user commands
 *@/boot@* static files at startup
 *@/dev@* device files
-*@/etc@* system-specisif settings
+*@/etc@* system-specific settings
 *@/home@* user home directories
 *@/lib@* core libraries and core modules
 *@/media@* removable media files
@@ -93,23 +93,23 @@ bq.
 
 
 *Copying files and directories*
-<pre><code>cd derspogram.xls(original) yenidersprogrami.xls(copy)</code></pre>
+<pre><code>cp course-schedule.xls(original) newcourse-schedule.xls(copy)</code></pre>
 
 <br /> 
 
 *Copying to another directory*
-<pre><code>cd dersprogrami fizik/</code></pre>
+<pre><code>cp course-schedule physics/</code></pre>
 
 <br /> 
 
 *Copying to a higher directory*
-<pre><code>cp fizik-kitap.pdf ../</code></pre>
+<pre><code>cp physics-book.pdf ../</code></pre>
 
 <br /> 
 
 *Copying one directory to another directory*
-For example, I copied the "math" directory to the "courses" directory I created, and the files under the math directory were also moved to the copied "courses" directory. Not only the "math" directory, but also the files under it were moved to the "courses" directory
-<pre><code>cp -r math/ courses/</code></pre>
+For example, I copied the "math" directory to the "courses" directory I created. All files and subdirectories under "math" were also copied into the "courses" directory.
+*<pre><code>cp -r math/ courses/</code></pre>*
 
 
 *move file command*
@@ -124,12 +124,12 @@ For example, I copied the "math" directory to the "courses" directory I created,
 <br />
 
 * Moving a directory under another directory
-<pre><code>mv math(taşınacak olan)/ lessons/</code></pre>
+<pre><code>mv math/ lessons/   # moves the "math" directory into "lessons"</code></pre>
 <img width="400" height="132" alt="image" src="https://github.com/user-attachments/assets/b0695b16-0e54-4259-a064-88692b875abe" />
 
 <br /> 
 
-*Renaming files and directories*.pdf
+*Renaming files and directories*
 <pre><code>mv 'student document.pdf' graduated-crtf.pdf  # The move command is used when changing</code></pre>
 <img width="600" height="29" alt="image" src="https://github.com/user-attachments/assets/672da109-221b-4127-864b-af40a2aa5ff2" />
 
@@ -139,22 +139,22 @@ For example, I copied the "math" directory to the "courses" directory I created,
 *@tar@* archiving command
 *@zcvf@* z-compress, c-create a new archive, v-show what you're doing on screen, f-specify the name of the resulting file
 
-<pre><code>tar zcvf arsiv1.tar class_schedule.xls</code></pre>
+<pre><code>tar -zcvf arsiv1.tar.gz course-schedule.xls</code></pre>
 
 <br />
 
 *Extracting an archived file*
-<pre><code>tar -zxvf arsiv1.tar</code></pre>
+<pre><code>tar -zxvf arsiv1.tar.gz</code></pre>
 
 <br />
 
 *File editing with Nano*
-While in the Nano text editor, the *@ctrl + O@* or *@CTRL + X@* key combination means to save(write out) your changes.
 When you use this command, the process occurs as follows
 * *File writing* : Nano writes all the edits you have made so far to the specified file name.
 * *Name confirmation* : A prompt appears at the bottom saying "File Name to Write : [file_name]". If you want to save it with the same name, just press the "Enter" key.
 * *Save as different* : If you change the file name and press "Enter", you will create a new file with a different name instead of the existing file
-In short, *@CTRL + O@* makes the file content permanent but does not exit Nano(use *@CTRL + X@*
+In short, CTRL + O makes the file content permanent but does not exit Nano (use CTRL + X to exit).
+
 
 *@CTRL + W@* used to search for any word within the file
 If there is more than one instance of the searched word, press *@ALT + W@* to continue the search
@@ -184,7 +184,7 @@ If you only type *@gedit file.txt@* in the terminal, you cannot type any other c
 
 h2. File Reading
 
-Display the queue number
+Display line number
 <img width="434" height="181" alt="Ekran görüntüsü 2026-01-14 212119" src="https://github.com/user-attachments/assets/3f475aab-c4d6-4345-964b-4e9b1bedf311" />
 
 <br />
@@ -194,7 +194,7 @@ The *-E* parameter used with the cat command in Linux is used to make line endin
 
 <br />
 
-The *tac* command prints the contents of a file line byline from the end to the beginning (in reverse order) to the screen. That is, the last line of the file appears first in the terminal.
+The *tac* command prints the contents of a file line by line from the end to the beginning (in reverse order) to the screen. That is, the last line of the file appears first in the terminal.
 
 <img width="419" height="173" alt="Ekran görüntüsü 2026-01-14 212351" src="https://github.com/user-attachments/assets/7b21fdf6-8040-4ae8-83c9-53237e156fc1" />
 
@@ -209,7 +209,7 @@ If you want to see a specific number of lines, use the following command
 <br/>
 
 *@tail@* displays the last 10 lines by default
-<pre><code>tail tumliste.txt</code></pre>
+<pre><code>tail all-list.txt</code></pre>
 
 <br />
 
@@ -220,7 +220,7 @@ Returns a specified number of lines from the end
 
 The file is monitored live with the @tail -f@* command.
 For example, there are two terminals. Add a name to the list in the first terminal, and have *@tail -f list.txt@* open in the other terminal. You can add items to the list from the first terminal and follow what you added live from the second terminal.
-<pre><code>tail -f tumliste.txt</code></pre>
+<pre><code>tail -f all-list.txt</code></pre>
 
 <br />
 
@@ -248,15 +248,14 @@ bq.
 
 <br />
 
-*@wc tumliste.txt@* ,*wc* returns the number of lines, number of words, and number of bytes
+*@wc all-list.txt@* ,*wc* returns the number of lines, words, and bytes in a file
 
-bq. 
-
+<br />
 <img width="389" height="44" alt="image" src="https://github.com/user-attachments/assets/72dc6c67-21d8-4368-868b-82eaf46a091c" />
 
 <br />
 
-*@wc -w tumliste.txt@* ,only provides the word list
+*@wc -w all-list.txt@* ,only provides the word list
 
 bq. 
 
@@ -264,7 +263,7 @@ bq.
 
 <br />
 
-*@wc -l tumliste.txt@* ,only gives the number of lines
+*@wc -l all-list.txt@* ,only gives the number of lines
 
 bq. 
 
@@ -272,7 +271,7 @@ bq.
 
 <br />
 
-*@wc -c tumliste.txt@*, only gives the byte size
+*@wc -c all-list.txt@*, only gives the byte size
 
 bq. 
 
@@ -280,7 +279,7 @@ bq.
 
 <br />
 
-*@wc - L tumliste.txt@*, It shows how many characters the longest line in the file contains.
+*@wc -L all-list.txt@*, It shows how many characters the longest line in the file contains.
 
 bq. 
 
@@ -290,10 +289,10 @@ bq.
 
 h2. Sorting Data
 
-<pre><code>sort tumliste.txt   # sorts by the first column</code></pre>
-<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/a8bc71ea-831a-4d8e-ad35-cde563e142ee" />
+<pre><code>sort all-list.txt   # sorts by the first column</code></pre>
+<img width="423" height="330" alt="Ekran görüntüsü 2026-01-18 011112" src="https://github.com/user-attachments/assets/cdc0f533-ac69-49d7-b430-0d92db25d6d6" />
 
-<pre><code>sort -k 2 tumliste.txt    # Sorts by the second column</code></pre>
+<pre><code>sort -k 2 all-list.txt    # Sorts by the second column</code></pre>
 
 <br />
 
@@ -303,12 +302,12 @@ If the file is not sorted: The terminal will give you an error message and tell 
 <pre><code>sort -c all-list.txt</code></pre>
 
 
-<pre><code>sort -r tumliste.txt # reverse the list</code></pre>
+<pre><code>sort -r all-list.txt # reverse the list</code></pre>
 
-<pre><code>sort -k 2 -r tumliste.txt  # To sort in reverse but alphabetically</code></pre>
+<pre><code>sort -k 2 -r all-list.txt  # To sort in reverse but alphabetically</code></pre>
 
 Sorting the file and reversing it according to a specific column, then saving the result to a new file
-<pre><code>sort -k 2 -r tumliste.txt -o sirali.txt </code></pre>
+<pre><code>sort -k 2 -r all-list.txt -o sirali.txt </code></pre>
 
 <br />
 If we want to shuffle the order;
@@ -328,8 +327,9 @@ For example, you have dozens of files and you forgot which file contains the nam
 
 <br />
 
-Regardless of whether it's uppercase of lowercase, the following command is used to make the specified word or letter appear.
-grep -i 'T' all_list.txt
+Regardless of whether it's uppercase or lowercase, the following command is used to make the specified word or letter appear.
+
+<pre><code>grep -i 'T' all-list.txt</code></pre>
 <img width="487" height="155" alt="image" src="https://github.com/user-attachments/assets/59cf725a-f484-4532-b779-b3b7e149552c" />
 
 
@@ -338,7 +338,7 @@ grep -i 'T' all_list.txt
 <br /> 
 
 This command enables filtering by performing an "inverse search" in Linux. It displays all lines in the specified file that do not contain the letter "T" (case insensitive)
-<pre><code>grep -i 'T' -v tumliste.txt</code></pre>
+<pre><code>grep -i 'T' -v all-list.txt</code></pre>
 
 <img width="517" height="197" alt="image" src="https://github.com/user-attachments/assets/d47a1bbe-ec69-4bf3-9070-8d4bc38b04c4" />
 
@@ -346,14 +346,14 @@ This command enables filtering by performing an "inverse search" in Linux. It di
 
 
 Displays all lines in the file that do not contain the exact phrase 'Ka' (capital K, lowercase a)
-*@grep -v 'Ka' tumliste.txt@* 
+*@grep -v 'Ka' all-list.txt@* 
 
-bq. 
 <img width="497" height="270" alt="image" src="https://github.com/user-attachments/assets/b87079b0-2920-4070-af3e-1d23291d8dee" />
-
+<br />
 To find out how many times a word appears, use the following command
+*<pre><code>grep -o 'Kemal' all-list.txt | wc -l</code></pre>*
 
-bq. 
+<br />
 <img width="604" height="41" alt="image" src="https://github.com/user-attachments/assets/56c451a8-c52e-43da-beb4-ba0bdfa4e2c0" />
 
 
