@@ -11,74 +11,77 @@
 
 <pre><code>ls physics  # contains words related to physics</code></pre>
 
-ls 12?-fizik.txt  # tek bir karakter için çalışır
-<img width="618" height="179" alt="image" src="https://github.com/user-attachments/assets/c9ee8094-2d21-431d-833b-d8a61787811d" />
+<img width="400" height="117" alt="image" src="https://github.com/user-attachments/assets/a7f6037d-c7c4-4c0a-aa53-32266df8ad3d" />
+<br />
+<pre><code>1[12 ]*txt  # Returns those that start with 1, followed by 1 or 2 characters, and end with txt.</code></pre>
 
-
-ls 1[12]*txt # 1 ile başlayan sonrasında 1 veya 2 karakteriyle devam eden sonrasında txt ile bitenleri getirir
-ls 1[02]*.txt
-<img width="300" height="72" alt="image" src="https://github.com/user-attachments/assets/8a90b98e-2fb5-49e3-89ac-bcbc70d69ad3" />
+<img width="674" height="67" alt="image" src="https://github.com/user-attachments/assets/d8e1c704-7dad-44ad-bd0d-ec340defb524" />
 
 
 <img width="588" height="75" alt="image" src="https://github.com/user-attachments/assets/7018c113-b70e-4108-89f2-6b8470342a04" />
+<br />
+<br />
+*Redirection Operator*
+*@>@* , Writes the output of the command to a file. If the file exists, it overwrites it(the existing file is deleted)
+
+<img width="368" height="107" alt="image" src="https://github.com/user-attachments/assets/9ebcb0a3-a23b-420d-9713-b20234f94224" />
+
+<img width="804" height="154" alt="image" src="https://github.com/user-attachments/assets/5cd3a2e7-8813-4963-94a4-1fe3cfe728da" />
+<br />
+<br />
+*@>>@* , appends the output to the end of the specified file.
+
+<img width="615" height="768" alt="image" src="https://github.com/user-attachments/assets/a0489d05-d22b-4aa5-a2df-2ad80938b708" />
+<br />
+<br />
+*Pipe Concept*
+*@|@* It is an operator that allows the output of a command to be used as input for another command. The pipe command filters the listed files.
+*<pre><code>ls -l | grep fizik</code></pre>*
+
+<img width="573" height="163" alt="image" src="https://github.com/user-attachments/assets/3ff1fa4b-4f7e-419d-b96f-4284d47a5cee" />
+<br />
 
 
 
-*Yönlendirme Operatörüleri*
-*>* , komutun çıktısını bir dosyaya yazar. dosya varsa üzerine yazar(var olan silinir)
-<img width="300" height="108" alt="image" src="https://github.com/user-attachments/assets/3f5b57f1-9770-4335-a520-9ca4888ae317" />
+The *@wc@*  command retrieves the statistics of a text; that is, it calculates the number of lines, words, and characters.
+First number(number of lines): Gives the total number of files/folders containing "physics".
+The second number(number of words): provides the total number of all words in the  *@ls -l@* output.
+The third number(byte size): shows the total byte size of the filtered text.
 
-<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/44ed1830-056c-453d-8bca-aac3fe72df86" />
+Additionally, statistics are displayed by specifying them individually.
+*@wc -l@* (lines) : Displays only the total number of lines in the file.
+*@wc -w@* (words) : Displays only the total number of words
+*@ec -c@* (bytes) : Displays the file size in bytes
+*@wc -m@* (characters) : Displays the total number of characters in the file.
 
-*Yönlendirme Operatörü 2*
-*>>* , çıktıyı istediğimiz dosyanın sonuna ekleyebiliyoruz
-
-<img width="558" height="352" alt="image" src="https://github.com/user-attachments/assets/baeccc07-c947-4637-84e2-f8a357f923c0" />
-
-
-*Pipe kavramı*
-*|* ,komutlarımızın çıktılarını başka bir komuta girdi olarak vermemizi sağlayan operatördür
-ls -l | grep fizik
-
-<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/3d5895c6-3689-44cf-965b-52076e2a562c" />
-
-ls -l | grep fizik | wc 
-
-*wc* , üç rakamlı çıktı gelir.
-ilk rakam (satır sayısı) : içinde "fizik" geçen toplam *dosya/klasör sayısını* veriri.
-ikinci rakam(kelime sayısı) : ls -l  çıktısınndaki tüm kelimelerin toplam sayısını verir
-üçüncü rakam(karakter sayısı) : filtrelenmiş metnin toplam bayt boyutunu gösterir
-
+*<pre><code>ls -l | grep fizik | wc</code></pre>*
+<br />
 
 *alias*
+alias alias_name="orijinalad'
 
-alias takma_ad="orijinalad'
-ornek
-alias g="grep"
+_for example_
+*<pre><code>alias g="grep"</code></pre>*
+<br />
+To make the *alias* permanent
+Open the *.bashrc* or *.zshrc* file and add the alias line at the bottom of the *@nano ~/.bashrc@* file.
+<br />
+To remove a defined "alias" from the current session, type the "*unalias*" command. To delete a single alias, type the following command
+*<pre><code>unalias alias_name</code></pre>*
+<br />
+To delete all aliases, use the following command.
+*<pre><code>unalias -a</code></pre>*
 
-alias'ı kalıcı hale getirmek için;
-.bashrc veya .zschr dosyasını aç ve *nano ~/.bashrc  
-dosyanın en altında alias satını ekle
+<br />
+NOTE
+*@/etc/passwd@* : Stores user account information(UID, home, directory, shell)
+*@/etc/shadow@* : Stores user passwords securely (hashed)
+*@/etc/group/@* : Stores group information and members.
+*@/etc/hostname@* : Stores the computer's (machine's) name.
 
-tanımladığın bir alias'ı o anki oturumda kaldırmak için "unlias" komutunu yazabilrisin 
-tek bir alias silmek için
-unalias takma_ad
+<br />
 
-tüm aliasları silmek için;
-unalias -a
-
-
-
-
-
-*takıldığım noktalar*
-/etc/passwd : kullanıcı hesap bilgilerini tutat(UID,Home dizini, Shell)
-/etc/shadow : kullanıcı şifrelerini güvenli(hash'lenmiş) şekilde tutat.
-/etc/group/ : grup bilgilerini ve üyelerini tutat
-/etc/hostname : bilgisayarın(makinenin) adını tutar.
-
-
-eda kullanıcısını, isimleri grubuna eklemek için
-sudo usermod -aG isimler eda
-usermod -a -G isimler eda
+Adding the user "eda" to the "lists" group
+*<pre><code>sudo usermod -aG lists eda</code></pre>*
+*<pre><code>usermod -a -G lists eda</code></pre>*
 
