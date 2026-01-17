@@ -1,4 +1,4 @@
-h1=. AUTHORITIES AND OWNERSHIP
+h1=. PERMISSIONS AND OWNERSHIP
 
 Linux is a multi-user system.
 
@@ -15,29 +15,29 @@ Linux is a multi-user system.
 * Has all access permissions
 * Can read, modify and execute files
 * Can change all permissions
-* Can change all ownerships
+*  Can change ownership of all files and directories
 
 <br />
 
 *Changing the owner of files and directories*
 
-*@chown(changing the owner)@*
-<pre><code>sudo chown merve(current username) dersprogrami.txt</code></pre>
+*@chown(change owner)@*
+<pre><code>sudo chown merve dersprogrami.txt</code></pre>
  
-*Viewing the users we currently have*
+*Viewing existing user home directories*
 <pre><code>ls /home</code></pre>
 
 *Add user command*
 <pre><code>sudo adduser edaokur</code></pre>
 
-*Delete the current user*
+*Delete a user and remove the home directory*
 <pre><code>sudo deluser --remove-home edaokur</code></pre>
 
 *Switch to the newly added user*
-<pre><code>sudo -u merveocl -i   # Passage without a password</code></pre>
+<pre><code>sudo -u merveocl -i   # Switch user without entering the user's password</code></pre>
 <pre><code>su - merveocl         # Password access</code></pre>
 
-*Lists the groups that the user named "merve" is a member of.*
+*List the groups that the user "merveocl" is a member of*
 <pre><code>groups merveocl</code></pre>
 
 *Switch to the primary user account*
@@ -45,7 +45,7 @@ Linux is a multi-user system.
 
 bq. 
 
-*@chgrp@*(group change)
+*@chgrp@*(change group)
 <pre><code>sudo chgrp teachers dersprogrami.txt</code></pre>
 
 
@@ -53,26 +53,26 @@ bq.
 <pre><code>sudo addgroup teacher</code></pre>
 
 
+h2. Changes to Ownership and Group Assignment
 
-h2. Changes to collective ownership
-
-In the following command, only the owner of the specified file or directory will change; any files under it will remain unchanged.
-<pre><code>sudo chown merveocl(user add) course-schedule(file name)</code></pre>
+In the following command, only the owner of the specified file or directory is changed; files inside subdirectories remain unchanged.
+<pre><code>sudo chown merveocl course-schedule  # (course-schedule is the file name)</code></pre>
 
 <br /> 
-
-Only the specified files or groups of directories will be changed in the following command; any files or directories below them will remain unchanged.
-<pre><code>sudo chgrp teacher(group name) course-schedule.txt lessons/</code></pre>
-
-<br />
-
-To change the groups of files under directories whose groups have been changed, use the following command. For example, it allows changing the groups of math and physics files under the "courses" directory
-<pre><code>sudo chown -R merveocl(username) fizik</code></pre>/
-*"R"(recursive): bir dizinin sahipliğini değiştirirken içinde bulunan dosyaların ve dizinlerin de sahipliklerini değiştirmemize yarar
+Only the specified files or directories will be changed in the following command; any files or directories below them will remain unchanged.
+<pre><code>sudo chgrp teacher course-schedule.txt lessons/</code></pre>
 
 <br />
 
-You can change their ownership and groups. The following command will make all users in the current directory belong to the user you specify, and they will be in the group you specify below. This will affect not only that directory but also the files within it.
+To change the ownership of all files and directories under a directory, use the following command. 
+For example, it changes the owner of all files and subdirectories under the "physics" directory.
+<pre><code>sudo chown -R merveocl(username) physics</code></pre>/
+*R (recursive)*: Changes ownership of the directory and all files and subdirectories inside it.
+
+
+<br />
+
+You can change their ownership and groups. The following command changes the ownership of all files and directories in the current directory to the specified user and group. This will affect not only that directory but also the files within it.
 <pre><code>sudo chown -R merveocl(new owner):students(new group) *</code></pre>
 
 *Listing File Permissions* | *Numeric Representation of File Permissions* | *Changing File Permissions*
@@ -105,23 +105,23 @@ _*Method 2: Adding permissions using numbers*_
 *2: write/modify (w)*
 *1: execute (x)*
 *0: nothing*
-General logic: You add the permissions read (6) + write (2) = 6. So 6 means you can read and modify.
+General logic: You add the permissions read (4) + write (2) = 6. So 6 means you can read and modify.
 
 *@rwx -7@*: read + write + execute (full permission)
-*@rw - -6:@* read + write (modifiable)
+*@rw- -6:@* read + write (modifiable)
 *@r-x -5@*: read + execute
 *@r-- -4@*: read only
 
-*@chmod 755 filename@* : I can do everything, but the group and user can only read and execute.
+*@chmod 755 filename@* : The owner has full permissions, while the group and others can only read and execute.
 
-*@chmod 700 filename@* : I can do everything, but the group and user can do nothing.
+*@chmod 700 filename@* : The owner has full permissions, but the group and user can do nothing.
 
 *Example*: You have multiple tar files and want to remove write permissions on them all at once.
 <pre><code>chmod -w *.tar </code></pre>
 
 
 * To change permissions on nested directories and their files*
-<pre><code>chmod -R 770 physics/  #The permissions given to this directory apply to its subdirectories and files</code></pre>
+<pre><code>chmod -R 770 physics/  # The permissions apply to this directory and all its subdirectories and files</code></pre>
 
 
 
