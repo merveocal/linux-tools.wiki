@@ -42,10 +42,73 @@ kill komuduyla sonlandırmanın iki yolu vardır
 9- sigal
 <img width="802" height="363" alt="image" src="https://github.com/user-attachments/assets/a66bf72d-86da-42b4-957e-c441253c82ae" />
 
-15-sigterm: o program kapanmak için biraz vakti olur, kaydedbilir
+15-sigterm: o program kapanmak için biraz vakti olur, kaydedilebilir
 9-sigkill: çok hızlı bir şkilde programı sonlandırıyor
 
 kill -9 6750(ıd)
+<img width="770" height="150" alt="image" src="https://github.com/user-attachments/assets/2fd625ef-7546-431d-a9d7-2a7603d14907" />
+
+pkill firefox #J bütün açık olan firefox kapatır, firefox geçen bütün her şeyi kapatır.
+<img width="368" height="72" alt="image" src="https://github.com/user-attachments/assets/5037e171-1582-4387-84f8-6ec9fd7322e2" />
+
+
+kullanıcı ara yüzü kullanarak programı kapatmak 
+htop yaz
+sonra da çalıştırdığn programı seç ve "f9" a bas sonra da enter de, Çalıştırılan program kapanacaktır.
+
+
+*Arka plan süreç yönetimi*
+
+1- süreçi başlatırken arka planda çalıştırmak : *shift &*
+nohup, terminalimize bağlı oladan çalışır, ve terminali kapattıktan sonra bile devam eder.
+<img width="469" height="77" alt="image" src="https://github.com/user-attachments/assets/b37d466b-6fc2-49d1-bc3a-4a2710c14dde" />
+
+
+2- süreç başlatırken onun arka planda çalışmaya devam etmesi
+ctrl +z : kısayolu bir işlemi arka plana almamızı sağlar.
+bg, komutu arka planda çalışan işleri görmemizi sağlar
+disown, komutu terminali kapattıktan sonra uygulamanın devam etmesini sağlar.
+
+<img width="288" height="91" alt="image" src="https://github.com/user-attachments/assets/ae51c3df-2290-4da9-8d83-a139585baa1d" />
+
+
+*Linux da servis kavramı*
+servis kavramı, linuxda arka planda gerektiğinde kullanılamak için sürekli çalışan uygulamalara servis denir.
+
+<img width="410" height="169" alt="Ekran görüntüsü 2026-01-18 180901" src="https://github.com/user-attachments/assets/6f56813a-7c59-4a02-b361-3d003c531147" />
+
+<img width="670" height="424" alt="image" src="https://github.com/user-attachments/assets/a00df78c-79a9-40e2-95b6-0e631cba8a73" />
+
+*Servisleri görüntüleme*
+*systemctl* programı, linux da sistem üzerindeki servisleri yönetmemizi sağlar.
+ 
+*list-units --type service* komutu, sistem üzerindeki servis ünitelerini görüntülememizi sağlar.
+
+*list-units --type service --state running", komutu sistem üzerindeki yalnızca o an çalışan servis ünitelerini görüntülememizi sağlar.
+<img width="846" height="490" alt="image" src="https://github.com/user-attachments/assets/34bd73d0-3c7c-40c0-8ae2-dcf5a24418c8" />
+
+
+*Servis Yönetimi*
+systemctl list-units --type service --state running
+
+
+* sistem durdurma
+![Uploading Ekran görüntüsü 2026-01-18 182840.png…]()
+
+durduğumuz sistemin durumunu görüntüleme
+*systemctl status NetworkManager.service*
+
+<img width="1459" height="419" alt="Ekran görüntüsü 2026-01-18 182728" src="https://github.com/user-attachments/assets/34e99f54-4d51-44ee-816c-9ebd2815e389" />
+
+sonlandırmak için
+*sudo systemctl start NetworkManager.service
+<img width="603" height="23" alt="image" src="https://github.com/user-attachments/assets/8a29cf72-a869-4301-b227-9c9cbdc89e66" />
+
+
+kilitlenen servisi yeniden başlatmak için
+sudo systemctl restart NetworkManger.service
+<img width="623" height="25" alt="Ekran görüntüsü 2026-01-18 192004" src="https://github.com/user-attachments/assets/dc18c16a-c764-423d-997f-6788b32ad20b" />
+
 
 
 
