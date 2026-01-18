@@ -1,0 +1,125 @@
+ağ bağdaştırıcısını etkinleştir.
+şuna takkıldı: köprü bağdaştırıcısı - NAT Ağı
+NAT, Hakkında bilgi ver
+
+*Bağlantı bilgilerini öğrenme*
+bilgisayarın bağlantı bilgilerni öğrenmek için
+ip addr show
+ip a          # ip addr show ile de ya da ip a , yazarak da aynı çıktıyı elde edebilirsin.
+
+
+bir bilgisayarın sahip olduğu ip adreslerini aşağıdaki komut ile öğrenebilirsiniz
+hostname -I
+
+*bağlantı testi ve ping kavramı*
+ping : Ağ üzerinden paket gönderip, geri gelmesini bekleyerek yanıt süresini ölçer.
+
+ping atma işlemi
+
+<img width="621" height="331" alt="image" src="https://github.com/user-attachments/assets/2ec11a36-45c8-47d3-a187-9629aa87f9f4" />
+
+belirli sayıda ping atma işlemi
+<img width="633" height="242" alt="image" src="https://github.com/user-attachments/assets/6a5d4ee3-1aac-40a7-b036-9b78dbb47d66" />
+
+
+*ağ trafiğini izleme*
+internet bağlantısı olan cihazdan internete giden paketleri ve gelen paketleri izlemek demek.
+*tcpdump* programı, bilgisayarımızdan giden ve gelen tcp paketlerini gösterir.
+
+paket izleme işlemlerini tcpdump ile yapmak için sudo kullanılması gerekir
+sudo tcpdump -v
+
+iftop programı, bağlandığımız sunucuları ve gelen/giden paket istatistiklerini gösterir.
+sudo apt install iftop : yoksa indir
+sudo iftop   : diyerek başlat
+
+makinemizin bağlantı kurduğu ağ tarfiğini özet bir şekilde iftop komutuyla görüntüleyebilirsiniz
+
+<img width="846" height="533" alt="image" src="https://github.com/user-attachments/assets/425e5b73-ac75-4ecd-aa24-e9d9c779218b" />
+
+
+*Wireshark ile Ağ trafiği izleme*
+sudo wireshark
+enp0s3, bilgisayardaki fiziksel veya sanal ağ kartının (network interface) linux sistemindeki adıdır. Paketleri yakalamaya başlamadan önce wireshart sana "hangi kapıdan geçen trafiği dinlemek istiyorsun" diye sorar; *enp0s3 o kapılardan biridir.
+
+<img width="926" height="768" alt="image" src="https://github.com/user-attachments/assets/4ba8948c-8fea-40c9-90b0-a70fb3ad63c4" />
+
+*dosya indirme*
+*wget* programı, dosya indirmeyi sağlayan bir indirme yöneticisidir.
+website, sayfa, indirilebilir.
+
+wget https://gelecegiyazanlar.turkcell.com.tr//
+ll    # ll ile kontrol edebilirsin
+
+youtube da bir videou indirmek için şunu da deneyebilirsini.
+Bilgisayara terminal üzerinden indirmek için en etkili yol,  *yt-dlp* , youtube 'U değişen yapısına en hızlı uyum sağlayan ve en yüksek kalitede indirme yapabilen araçtır
+
+*yt-dlp* kurulumu (eğer yüklü değilse)
+sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/local/bin/yt-dlp
+sudo chmod a+rx /usr/local/bin/yt-dlp
+
+videoyu indirme komutu
+yt-dlp "https://www.vidoulinki"
+
+eğer oynatmak için uygulaman yoksa terminalden şunu indir ve sonrasında diğer komutları yazabilirsin
+sudo apt update
+sudo apt install vlc
+vlc "video_dosya_adi.mp4"
+
+
+*SSH ile Güvenli Bağlantı*
+ip adresini öğrenebilirsin
+ip a
+hostname -I 
+
+ssh ı aktif hale getirme
+sudo systemctl enable ssh # ssh servisinin bilgisayar her açıldığında otomatik olarak başlatılmasını sağlar
+
+yukarıdaki komutu çalıştırdığımda ve ben de *sudo systemctl enbale ssh*   komutunu çalıştırıp durumuna baktığımda "inactive" gözüküyor.
+bunun sebebi, Ubuntu'nın yeni sürümündeki *"ssh.socket"* özelliğinden kaynaklanıyor. Sistem, kaynak tasarrufu yapmak için servisi sadece bir bağlantı isteği geldiğinde uyandırır. Burada "enable" komutunu yazarak bu yapının kalıcı olmasını sağlamış olduk.
+sudo systemctl start ssh
+sudo systemctl status ssh
+
+
+şimdi ben kendi bilgisayarımdaki yani windows üzerinden bir terminal açtım ve ubuntudaki bilgisayarıma nasıl bağlanırırm bu işlemi anlatacağım. Ubuntu sanal makinaya kurulmuştur.
+1- ubuntu da ilk önce "ağ ayarlarından"  bağdaştırıcı kısmında "NAT" olan yeri "köprü bağdaştırıcısı" olarak değiştirdin 
+2- terminal üzerinden şu komutları yazın 
+sudo ip link set enp0s3 down 
+sudo ip link set enp0s3 up
+<img width="464" height="84" alt="image" src="https://github.com/user-attachments/assets/1661b2e9-168e-44bd-9fd0-739ef97b43cc" />
+
+dediğinizde ip adresiniz değişecektir
+sudo systemctl status ssh  # burada aktfiklik durumunu kontrol edin
+3- Sonra bilgisayarınızdaki terminale gelin, aşağıdaki komutu yazın
+ssh kullanıcadı@ip_adresi
+ornek : ssh ubuntumakina@198.174.2.100
+4- artık ubuntudaki terminaldesin oradan erişebildiğiniz herşeye buradaki terminalden de erişebilirsiniz
+5- ls diyip dosyalarını kontrol et
+
+ssh server'ını kapalı tutmak için
+sudo systemctl disable ssh  # ss serverini bilgisayrdna kaldırır
+
+sudo systemctl stop ss  # geçici olarak durduracaktır
+
+
+*DNS Kavramı*
+dns(domain name system) : isimleri IP adreslerine çevirmek için kullanılan bir sistemdir
+
+
+*DNS sorguları yapmak*
+*nslookup* komutu, DNS sorguları için kullanılır.
+<img width="377" height="212" alt="image" src="https://github.com/user-attachments/assets/2e2b7428-915c-4832-b713-73e1302c367d" />
+
+nslookup 
+
+<img width="611" height="55" alt="image" src="https://github.com/user-attachments/assets/b20f46b3-a88a-4ede-8d9a-b6636699292d" />
+
+
+isim sunucularını öğrenme
+nslookup -query=mx turkcell.com.tr
+<img width="608" height="208" alt="image" src="https://github.com/user-attachments/assets/f9d2d5a3-71f4-44c2-ad7c-c144f28933f3" />
+
+ nslookup -query=ns linkedin.com  # isim sunucularını öğrenme
+<img width="518" height="334" alt="image" src="https://github.com/user-attachments/assets/2f71fa4b-07bd-44dd-aa41-17310b90c9d3" />
+
+
