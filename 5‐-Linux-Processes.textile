@@ -1,0 +1,51 @@
+Linuxta çalışan her program bir süreçtir
+
+<img width="300" height="167" alt="image" src="https://github.com/user-attachments/assets/d61705af-4815-47ed-a68e-79c955ec3a5a" />
+
+* linux' ta çalışan her program bir süreçtir. ancak bir program, birden fazla süreç olarak çalıştırılabilir.
+
+<img width="790" height="277" alt="image" src="https://github.com/user-attachments/assets/7b9783dc-5d3d-475b-a855-702192c92854" />
+
+
+*çalışan süreçleri listeleme*
+
+<pre><code>ps      # komutu sistem üzerinde çalışan süreçleri görebilmenizi sağlar.</code></pre>
+<pre><code>ps -ef  # sistem üzerine çalışan tüm processleri ayrıntılı bir şekilde inceleyebilirsin</code></pre>
+
+sadece belirli bir kullanıcının çalıştırdığı processleri görüntülemek için
+ps -aumerve  
+ps -aueda
+
+
+sadece root tarafından oluşturulan ve çalıştırılan processleri görütüleyebilirsin
+ps -auroot 
+
+
+*süreçlerin canlı takibi*
+sudo apt install htop  #paket indirildi
+
+<pre><code>ps -aux   # ?</code></pre>
+<pre><code>htop # süreçleri canlı olarak takip edebilmemizi sağlar</code></pre>
+<br />
+
+*süreçlerin sonlandırılması*
+ps -f ile listeyi görüntüle 
+ps -f | grep gedit   # gedit 'i aramak istiyorsun ama birden fazla sonuç çıkacağı için aradığın sonuçları filtrelemene yardımcı olur
+kill 6157(process ıd yazılır)
+sudo gedit &  # bu yönüyle de açabilirsin, yetkilerin geniş
+sudo kill 6343(ıd) # bu şekilde ancak silebilirsin
+
+
+*süreç sonlandırma çeşitleri*
+kill komuduyla sonlandırmanın iki yolu vardır
+1- 9 ve 15
+9- sigal
+<img width="802" height="363" alt="image" src="https://github.com/user-attachments/assets/a66bf72d-86da-42b4-957e-c441253c82ae" />
+
+15-sigterm: o program kapanmak için biraz vakti olur, kaydedbilir
+9-sigkill: çok hızlı bir şkilde programı sonlandırıyor
+
+kill -9 6750(ıd)
+
+
+
