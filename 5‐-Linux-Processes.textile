@@ -80,70 +80,51 @@ h2. *Servisleri görüntüleme*
 
 The *@systemctl@* program allows us to manage services on the Linux system.
  
+* This command lists all service units that are currently loaded into memory by the systemd init system.
 <pre><code>systemctl list-units --type service # Allows us to view the service units on the system.</code></pre>
 <img width="794" height="329" alt="image" src="https://github.com/user-attachments/assets/ff2f1e6f-f328-4d08-b9ab-89745ad4c715" />
 
 <br />
 
-*View Services*
+*View Running Services*
+* This command displays only the services that are actively running on the system, making it easier to monitor currently active background services.
 <pre><code>systemctl list-units --type service --state running</code></pre>
 <img width="860" height="215" alt="image" src="https://github.com/user-attachments/assets/c89351df-e8cb-47d9-afb9-d3bac90a093e" />
 <br />
 
 
-*NetworkManager.service başlatma*
-<pre><code>sudo systemctl service NetworkManager.service</code></pre>
+*Starting NetworkManager.service*
+* This command starts the NetworkManager service, which is responsible for managing network connections such as Ethernet, Wi-Fi, and VPNs.
+<pre><code>sudo systemctl start NetworkManager.service</code></pre>
 <img width="846" height="490" alt="Ekran görüntüsü 2026-01-18 181803" src="https://github.com/user-attachments/assets/fa4b8a2c-b9f0-424b-a68a-2e3701507001" />
 <br />
 
-*Durum kontrolü*
+*Checking Service Status*
+* This command shows detailed information about the NetworkManager service, including:
+Whether the service is active or inactive
+The process ID (PID)
+Recent log entries related to the service
 <pre><code>systemctl status NetworkManager.service</code></pre>
 
-*NetworkManager.service, durdurma*
+*Stopping NetworkManager.service*
+* This command stops the NetworkManager service.
+As a result, all network connections managed by NetworkManager will be terminated.
 <pre><code>sudo systemctl stop NetworkManager.service</code></pre>
 <img width="1459" height="419" alt="Ekran görüntüsü 2026-01-18 182728" src="https://github.com/user-attachments/assets/681ffc78-9885-4716-b051-c4aff8c64958" />
+<br />
 
-
-*Durdurulan Servisi tekrar başlatma*
+*Restarting a Stopped Service*
+* This command starts the NetworkManager service again after it has been stopped, restoring network connectivity.
 <pre><code>sudo systemctl start NetworkManager.service</code></pre>
 
-*Sistemi kapatma*
+*Shutting Down the System*
+* This command safely shuts down the system by stopping all running services, synchronizing disk data, and powering off the machine.
 <pre><code>sudo systemctl poweroff</code></pre>
 
-*Kapatılış sistemi yeniden başlatma*
+*Rebooting the System*
+* This command restarts the system, stopping all services and then booting the operating system again.
 <pre><code>sudo systemctl reboot</code></pre>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-*System shutdown*
-<pre><code>sudo systemctl poweroff</code></pre>
-
-Sistemi durdurma
-sudo systemctl halt
-durduğumuz sistemin durumunu görüntüleme
-*systemctl status NetworkManager.service*
-
-<img width="1459" height="419" alt="Ekran görüntüsü 2026-01-18 182728" src="https://github.com/user-attachments/assets/34e99f54-4d51-44ee-816c-9ebd2815e389" />
-
-sonlandırmak için
-*sudo systemctl start NetworkManager.service
-<img width="603" height="23" alt="image" src="https://github.com/user-attachments/assets/8a29cf72-a869-4301-b227-9c9cbdc89e66" />
-
-
-kilitlenen servisi yeniden başlatmak için
-sudo systemctl restart NetworkManger.service
-<img width="623" height="25" alt="Ekran görüntüsü 2026-01-18 192004" src="https://github.com/user-attachments/assets/dc18c16a-c764-423d-997f-6788b32ad20b" />
 
 
 
