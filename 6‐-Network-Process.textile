@@ -1,125 +1,159 @@
-ağ bağdaştırıcısını etkinleştir.
-şuna takkıldı: köprü bağdaştırıcısı - NAT Ağı
-NAT, Hakkında bilgi ver
+NAT (Network Address Translation) is a technology that allows a single public IP address assigned by an Internet Service Provider (ISP) to be shared among multiple devices on a local network.
+*NAT and Security,* 
+NAT has a security aspect.Devices on the local network cannot be accessed directly from the outside unless a request is initiated from within the network. Therefore,External traffic is blocked at the router because private IP addresses are not directly reachable from the public network. However, if you grant certain permissions to your NAT-enabled router, outsiders can access the inside.
+<br />
+*Viewing network interface details*
 
-*Bağlantı bilgilerini öğrenme*
-bilgisayarın bağlantı bilgilerni öğrenmek için
-ip addr show
-ip a          # ip addr show ile de ya da ip a , yazarak da aynı çıktıyı elde edebilirsin.
-
-
-bir bilgisayarın sahip olduğu ip adreslerini aşağıdaki komut ile öğrenebilirsiniz
-hostname -I
-
-*bağlantı testi ve ping kavramı*
-ping : Ağ üzerinden paket gönderip, geri gelmesini bekleyerek yanıt süresini ölçer.
-
-ping atma işlemi
+<pre><code>ip addr show</code></pre>
+<pre><code>ip a   # This command is a short form of ip addr show and produces the same output.</code></pre>
+<br />
+*Displaying the IP addresses assigned to the system*
+<pre><code>hostname -I</code></pre>
+<br />
+*Connection test and ping concept*
+*ping* : Measures network connectivity and response time by sending ICMP packets and waiting for replies.
+<br />
+*Ping operation*
 
 <img width="621" height="331" alt="image" src="https://github.com/user-attachments/assets/2ec11a36-45c8-47d3-a187-9629aa87f9f4" />
 
-belirli sayıda ping atma işlemi
+*Send a specified number of pings using the ping -c command*
+
+<pre><code>ping -c 5 linkedin.com</code></pre>
+
 <img width="633" height="242" alt="image" src="https://github.com/user-attachments/assets/6a5d4ee3-1aac-40a7-b036-9b78dbb47d66" />
 
 
-*ağ trafiğini izleme*
-internet bağlantısı olan cihazdan internete giden paketleri ve gelen paketleri izlemek demek.
-*tcpdump* programı, bilgisayarımızdan giden ve gelen tcp paketlerini gösterir.
+*Monitoring network traffic*
+Monitors incoming and outgoing packets on a device with an internet connection.
+The *@tcpdump@* program displays packets sent and received by your computer.
+<br />
+You must use *@sudo@* to capture packets with tcpdump because it requires root privileges.
+<pre><code>sudo tcpdump -v</code></pre>
+<br />
+The *@iftop@* program displays the servers you are connected to and the incoming/outgoing packet statistics.
+<pre><code>sudo apt install iftop  # If the package is not available, download it.</code></pre>
+<pre><code>sudo iftop</code></pre>
 
-paket izleme işlemlerini tcpdump ile yapmak için sudo kullanılması gerekir
-sudo tcpdump -v
-
-iftop programı, bağlandığımız sunucuları ve gelen/giden paket istatistiklerini gösterir.
-sudo apt install iftop : yoksa indir
-sudo iftop   : diyerek başlat
-
-makinemizin bağlantı kurduğu ağ tarfiğini özet bir şekilde iftop komutuyla görüntüleyebilirsiniz
-
+You can view a summary of the network traffic your machine is connected to using the *@iftop@* command.
 <img width="846" height="533" alt="image" src="https://github.com/user-attachments/assets/425e5b73-ac75-4ecd-aa24-e9d9c779218b" />
+<br />
 
+*Monitoring network traffic with Wireshark*
+<pre><code>sudo wireshark</code></pre>
 
-*Wireshark ile Ağ trafiği izleme*
-sudo wireshark
-enp0s3, bilgisayardaki fiziksel veya sanal ağ kartının (network interface) linux sistemindeki adıdır. Paketleri yakalamaya başlamadan önce wireshart sana "hangi kapıdan geçen trafiği dinlemek istiyorsun" diye sorar; *enp0s3 o kapılardan biridir.
+*enp0s3* is the name of the physical or virtual network interface card on your computer in the Linux system. Before starting to capture packets, Wireshark asks you which network interface you want to capture traffic from; *enp0s3* is one of those ports.
 
 <img width="926" height="768" alt="image" src="https://github.com/user-attachments/assets/4ba8948c-8fea-40c9-90b0-a70fb3ad63c4" />
 
-*dosya indirme*
-*wget* programı, dosya indirmeyi sağlayan bir indirme yöneticisidir.
-website, sayfa, indirilebilir.
+*File Download*
 
-wget https://gelecegiyazanlar.turkcell.com.tr//
-ll    # ll ile kontrol edebilirsin
+*@wget@*, It is a command-line tool used to download files over the internet
 
-youtube da bir videou indirmek için şunu da deneyebilirsini.
-Bilgisayara terminal üzerinden indirmek için en etkili yol,  *yt-dlp* , youtube 'U değişen yapısına en hızlı uyum sağlayan ve en yüksek kalitede indirme yapabilen araçtır
+<pre><code>wget https://example.com/file.zip</code></pre>
 
-*yt-dlp* kurulumu (eğer yüklü değilse)
-sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/local/bin/yt-dlp
-sudo chmod a+rx /usr/local/bin/yt-dlp
+To download a video from YouTube, you can also try this:
+The most effective way to download via terminal on your computer is *@yt-dlp@*, a tool that adapts to YouTube's changing structure the fastest and can download in the highest quality.
+<br />
+**@yt-dlp@* installation (if not already installed)*
+<pre><code>sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/local/bin/yt-dlp</code></pre>
+<pre><code>sudo chmod a+rx /usr/local/bin/yt-dlp</code></pre>
+<br />
 
-videoyu indirme komutu
-yt-dlp "https://www.vidoulinki"
+video download command
 
-eğer oynatmak için uygulaman yoksa terminalden şunu indir ve sonrasında diğer komutları yazabilirsin
-sudo apt update
-sudo apt install vlc
-vlc "video_dosya_adi.mp4"
+<pre><code>yt-dlp "https://www.videolink"</code></pre>
+
+<br />
+
+if you don't have an app to play it, download this from the terminal and then you can type the other commands
+
+<pre><code>sudo apt update</code></pre>
+<pre><code>sudo apt install vlc</code></pre>
+<pre><code>vlc "video_dosya_adi.mp4"</code></pre>
+<br />
+
+*Secure Connection with SSH*
+
+You can find out the IP address
+
+<pre><code>ip a</code></pre>
+<pre><code>hostname -I </code></pre>
+
+*Enabling SSH*
+
+<pre><code>sudo systemctl enable ssh   # Ensures that the SSH service starts automatically every time the computer is turned on</code></pre>
+
+When I run the command *@sudo systemctl@* enable ssh” on my computer and check its status, it shows *inactive*. 
+This is due to the *@ssh.socket@* feature in the new version of Ubuntu. The system wakes up the service only when a connection request is received to save resources. By entering the *enable* command, we have ensured that this configuration is permanent.
+
+<pre><code>sudo systemctl start ssh</code></pre>
+<pre><code>sudo systemctl status ssh</code></pre>
+
+<br />
+*Connecting to an Ubuntu Virtual Machine via SSH*
+I opened a terminal on my Windows computer and connected to my Ubuntu system.
+Ubuntu is installed on a virtual machine.
+<br />
+*1- Network Adapter Configuration*
+First, open the network settings of the Ubuntu virtual machine.
+From the Network section, change the adapter type from NAT to Bridged Adapter.
+This allows the virtual machine to obtain an IP address from the same network as the host system.
+<br />
+*2- Network Configuration on Ubuntu*
+Open the Ubuntu terminal and run the following commands:
+*<pre><code>sudo ip link set enp0s3 down</code></pre>*
+*<pre><code>sudo ip link set enp0s3 up</code></pre>*
+
+After running these commands, the IP address of the system will change.
+Then, check whether the SSH service is active:
+*<pre><code>sudo systemctl status ssh</code></pre>*
+Make sure the SSH service status is active (running).
+<br />
+*3- Connecting from the Windows Terminal*
+Open a terminal on your Windows computer and run the following command:
+*<pre><code>ssh username@ip_address</code></pre>*
+
+*<pre><code>ssh ubuntumakina@198.174.2.100  # example</code></pre>*
+After entering the correct password, the connection will be established.
+<br />
+*4- Accessing the Ubuntu System Remotely*
+You are now connected to the Ubuntu system via SSH.
+Everything that can be accessed from the Ubuntu terminal can also be accessed from this remote terminal session.
+
+<br />
+*5- Listing Files*
+To view the files in the current directory, run:
+*<pre><code>ls</code></pre>*
+
+*Disabling the SSH Server*
+To keep the SSH server disabled when it is not needed:
+Disable SSH from starting automatically at boot time
+*<pre><code>sudo systemctl disable ssh</code></pre>*
+This command prevents the SSH service from starting automatically when the system boots.
+
+To stop the SSH service temporarily:
+*<pre><code>sudo systemctl stop ssh</code></pre>*
+<br />
+
+*DNS concept*
+DNS(Domain Name System) : It is a system used to convert names to IP addresses.
 
 
-*SSH ile Güvenli Bağlantı*
-ip adresini öğrenebilirsin
-ip a
-hostname -I 
+*Perform DNS queries*
+*@nslookup@*, Used for DNS queries.
 
-ssh ı aktif hale getirme
-sudo systemctl enable ssh # ssh servisinin bilgisayar her açıldığında otomatik olarak başlatılmasını sağlar
-
-yukarıdaki komutu çalıştırdığımda ve ben de *sudo systemctl enbale ssh*   komutunu çalıştırıp durumuna baktığımda "inactive" gözüküyor.
-bunun sebebi, Ubuntu'nın yeni sürümündeki *"ssh.socket"* özelliğinden kaynaklanıyor. Sistem, kaynak tasarrufu yapmak için servisi sadece bir bağlantı isteği geldiğinde uyandırır. Burada "enable" komutunu yazarak bu yapının kalıcı olmasını sağlamış olduk.
-sudo systemctl start ssh
-sudo systemctl status ssh
-
-
-şimdi ben kendi bilgisayarımdaki yani windows üzerinden bir terminal açtım ve ubuntudaki bilgisayarıma nasıl bağlanırırm bu işlemi anlatacağım. Ubuntu sanal makinaya kurulmuştur.
-1- ubuntu da ilk önce "ağ ayarlarından"  bağdaştırıcı kısmında "NAT" olan yeri "köprü bağdaştırıcısı" olarak değiştirdin 
-2- terminal üzerinden şu komutları yazın 
-sudo ip link set enp0s3 down 
-sudo ip link set enp0s3 up
-<img width="464" height="84" alt="image" src="https://github.com/user-attachments/assets/1661b2e9-168e-44bd-9fd0-739ef97b43cc" />
-
-dediğinizde ip adresiniz değişecektir
-sudo systemctl status ssh  # burada aktfiklik durumunu kontrol edin
-3- Sonra bilgisayarınızdaki terminale gelin, aşağıdaki komutu yazın
-ssh kullanıcadı@ip_adresi
-ornek : ssh ubuntumakina@198.174.2.100
-4- artık ubuntudaki terminaldesin oradan erişebildiğiniz herşeye buradaki terminalden de erişebilirsiniz
-5- ls diyip dosyalarını kontrol et
-
-ssh server'ını kapalı tutmak için
-sudo systemctl disable ssh  # ss serverini bilgisayrdna kaldırır
-
-sudo systemctl stop ss  # geçici olarak durduracaktır
-
-
-*DNS Kavramı*
-dns(domain name system) : isimleri IP adreslerine çevirmek için kullanılan bir sistemdir
-
-
-*DNS sorguları yapmak*
-*nslookup* komutu, DNS sorguları için kullanılır.
 <img width="377" height="212" alt="image" src="https://github.com/user-attachments/assets/2e2b7428-915c-4832-b713-73e1302c367d" />
-
-nslookup 
+<br />
+*@nslookup@* (Name Server Lookup) is a command-line tool used to perform DNS queries.
 
 <img width="611" height="55" alt="image" src="https://github.com/user-attachments/assets/b20f46b3-a88a-4ede-8d9a-b6636699292d" />
 
+<br />
+<pre><code>nslookup -query=mx linkedin.com # Displays the domain name's email servers</code></pre>
+<img width="572" height="252" alt="image" src="https://github.com/user-attachments/assets/2da2f94c-4458-4c02-b594-9f585decd950" />
 
-isim sunucularını öğrenme
-nslookup -query=mx turkcell.com.tr
-<img width="608" height="208" alt="image" src="https://github.com/user-attachments/assets/f9d2d5a3-71f4-44c2-ad7c-c144f28933f3" />
-
- nslookup -query=ns linkedin.com  # isim sunucularını öğrenme
+<pre><code> nslookup -query=ns linkedin.com  # Displays the domain name's authoritative name servers. </code></pre>
 <img width="518" height="334" alt="image" src="https://github.com/user-attachments/assets/2f71fa4b-07bd-44dd-aa41-17310b90c9d3" />
 
 
