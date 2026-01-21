@@ -9,3 +9,12 @@ echo komutu ekrana bir şeyler yazdırmamızı sağlar.
 <img width="870" height="86" alt="image" src="https://github.com/user-attachments/assets/a8ed1d2f-84ab-4ffc-8db2-419523a127d3" />
 
 <img width="613" height="261" alt="image" src="https://github.com/user-attachments/assets/7bb81a54-6884-4d72-9b0f-ecfe04254d1b" />
+
+<img width="629" height="563" alt="image" src="https://github.com/user-attachments/assets/1e34eb66-286c-4484-8157-4d4eb38918eb" />
+
+
+*bir shell programından başka bir shell programını çağırma*
+eğer tarih için takvim gelmediyse, aşağıdaki komutu kullanarak paketi indirebilirsiniz
+<img width="495" height="30" alt="image" src="https://github.com/user-attachments/assets/4bcb136b-8104-4026-b506-fb3d62a3f8e7" />
+
+
