@@ -1,0 +1,11 @@
+echo komutu ekrana bir şeyler yazdırmamızı sağlar.
+
+
+*bash and sh farkı*
+<img width="406" height="44" alt="image" src="https://github.com/user-attachments/assets/b8b6f0b7-d945-42df-be69-58085109d1c4" />
+
+<img width="865" height="85" alt="image" src="https://github.com/user-attachments/assets/11002494-2994-46b6-b409-38e3b1ac3438" />
+
+<img width="870" height="86" alt="image" src="https://github.com/user-attachments/assets/a8ed1d2f-84ab-4ffc-8db2-419523a127d3" />
+
+<img width="613" height="261" alt="image" src="https://github.com/user-attachments/assets/7bb81a54-6884-4d72-9b0f-ecfe04254d1b" />
