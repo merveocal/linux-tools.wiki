@@ -1,5 +1,5 @@
-In Linux, every program is a process
-The image below supports the idea that a program can create multiple processes, but it does not explain this concept directly or explicitly.
+In Linux, every running program is a process.
+The image below supports the idea that a program can create multiple processes, but it does not explain this concept directly or explicitly on its own.
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/bfe091f1-d9cf-42bf-b8d2-27898f00f78b" />
 <br />
@@ -8,8 +8,8 @@ The image below supports the idea that a program can create multiple processes, 
 <pre><code>ps -ef  # Displays a detailed list of all processes running on Linux systems.</code></pre>
 <br />
 *Displays only the processes run by a specific user.*
-<pre><code>ps -aumerve  </code></pre>
-<pre><code>ps -aueda</code></pre>
+<pre><code>ps -aumerve   # example </code></pre>
+<pre><code>ps -aueda     # example</code></pre>
 
 <br />
 *Only processes created and run by root are displayed.*
@@ -19,35 +19,34 @@ The image below supports the idea that a program can create multiple processes, 
 *Real-time monitoring of processes*
 <pre><code>sudo apt install htop  # If the package is not available, download it.</code></pre>
 
-<pre><code>ps -aux   # Lists al processes of all users working in the system, with detailed information.</code></pre>
+<pre><code>ps -aux   # Lists all processes of all users on the system with detailed information.</code></pre>
 <pre><code>htop      # Enables processes to be tracked in real time.</code></pre>
 <br />
 
-*Termination pf processes*
-<pre><code>ps -f       # Lists only the processes connected to the terminal you are on, in detailed(full) format.</code></pre>
+*Termination of processes*
+<pre><code>ps -f       # Displays processes owned by the current user in full-format listing.</code></pre>
 <pre><code>ps -f | grep gedit   # Only the *Gedit* program is required, but since multiple results will appear, it helps filter the desired results.</code></pre>
 <pre><code>kill 6157     # The process ID is written and the operation is terminated.</code></pre>
-<pre><code>sudo gedit &  # Starts *gedit* with root privileges in the background; the terminal is feed up, but the process is still attached to that terminal</code></pre>
+<pre><code>sudo gedit &  # Starts *gedit* with root privileges in the background; the process is still attached to the terminal.</code></pre>
 <pre><code>sudo kill 6343(ıd) </code></pre>
 
 <br />
 *Process termination types*
 
- *There are two ways to terminate using the *"kill"* command
-
+There are multiple signals that can be used with the kill command; the most common are *SIGTERM (15)* and *SIGKILL (9)*.
 <img width="808" height="308" alt="image" src="https://github.com/user-attachments/assets/41620653-243c-4664-a6e2-984d77c46008" />
 
-* *9-Sigkill* : Immediatly terminated the process, deletes the process from RAM. Cannot be caught
+* *9-Sigkill* : Immediately terminates the process without cleanup. Cannot be caught
 
-* *15-Sıgterm* : This program has a little time to close, can be recorded.
+* *15-Sıgterm* : This program has a little time to close, allows the process to perform cleanup operations before terminating.
 
 
-<pre><code>kill -9 6750(ıd)</code></pre>
+<pre><code>kill -9 6750  # Forcefully terminates the process with PID 6750</code></pre>
 bq. 
 
 <img width="770" height="150" alt="image" src="https://github.com/user-attachments/assets/2fd625ef-7546-431d-a9d7-2a7603d14907" />
 
-<pre><code>pkill firefox    # Sends the *SIGTERM(15)* signal to all processes containing "firefox" in their name. Default signal(15)</code></pre>
+<pre><code>pkill firefox    # Sends the *SIGTERM(15)* signal to all processes containing "firefox" in their name. The default signal is SIGTERM (15).</code></pre>
 
 <img width="368" height="72" alt="image" src="https://github.com/user-attachments/assets/5037e171-1582-4387-84f8-6ec9fd7322e2" />
 <br />
@@ -64,8 +63,9 @@ Type *@htop@* then select the program you want to terminate, press *F9* and pres
 
 <br />
 2- _When starting a process, its background continuation status_
-* *CTRL +Z* shortcut allows a process to be moved to the background
-The *bg* command allows us to see processes running in the background.
+* *CTRL +Z* suspends the process and sends it to the background in a stopped state.
+The *bg* command resumes a suspended job in the background.
+<pre><code>jobs</code></pre>
 The  *@disown@* command allows the application to continue after closing the terminal
 
 
