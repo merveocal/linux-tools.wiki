@@ -1,0 +1,62 @@
+*Package and Update Operations*
+* Packages are compiled binaries and related files (and sometimes source code) bundled for installation.
+* Package managers are systems that allow us to easily install, remove, and configure packages on our computer.
+<br />
+*APT package manager*
+apt commands
+*@apt update@*   : Updates the list of available packages.
+*@apt install@*  : Installs a package. Example: *@apt install wireshark@*
+*@apt remove@* : Removes a package but keeps its configuration files. Example: *@apt remove wireshark@*
+*@apt upgrade@* : Upgrades installed packages to the latest versions.
+<br />
+
+*Update the package manager cache*
+By checking the package sources, you can see which repositories apt connects to when updating packages:
+<pre><code>cat /etc/apt/sources.list</code></pre>
+
+<br />
+
+*Installing packages with the package manager*
+<pre><code>sudo apt install vlc</code></pre>
+<pre><code>vlc --version</code></pre>
+<br />
+
+Updating packages with the package manager
+To see which packages can be upgraded:
+<pre><code>apt list --upgradable</code></pre>
+<pre><code>apt list --upgradable | wc</code></pre>
+<pre><code>apt list --upgradable | wc -l</code></pre>
+
+<br />
+*To update all at once*
+<pre><code>sudo apt upgrade </code></pre> 
+
+
+*Removing packages with the package manager*
+<pre><code>sudo apt remove vlc</code></pre>
+
+<pre><code>sudo apt autoremove # Removes unused and unnecessary dependency packages.</code></pre>
+<pre><code>sudo apt purge wireshark  # Unlike the remove command, the purge command deletes not only the software itself but also all configuration files on the system.</code></pre>
+<img width="416" height="18" alt="image" src="https://github.com/user-attachments/assets/384fcf3b-8f7c-448f-98c9-5de5d34a0dc1" />
+
+   
+*Installing packages from package files*
+dpkg is a low-level package manager and does not resolve dependencies automatically.
+<img width="633" height="23" alt="image" src="https://github.com/user-attachments/assets/d16ed3ab-de8c-4eb2-bb2c-66c56a0da46e" />
+
+<pre><code>dpkg -l | grep leafpad</code></pre>
+<img width="668" height="66" alt="image" src="https://github.com/user-attachments/assets/2024f05b-ef1f-4c2c-8a51-860b46ecf94b" />
+
+<br />
+*The removal process is performed by entering the package name*
+<pre><code>dpkg -r leafpad </code></pre>
+<pre><code>sudo apt -f install</code></pre>
+
+
+<img width="730" height="212" alt="image" src="https://github.com/user-attachments/assets/a87f2bf0-6fba-40cb-80ef-2dd0897fa610" />
+
+
+
+
+
+
